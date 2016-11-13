@@ -199,7 +199,7 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -domain google%  -range_las
 
 	Domain: secure.shared.live.com
 	DOM data: 1361915953829
-```bash
+```
 
 ## Uso de caracteres de escape para filtrar:
 
