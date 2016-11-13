@@ -1,13 +1,12 @@
-################################################################## [ Index ] ###################################################################
+# Dumpzilla Manual
 
-1.- Introduction.
-2.- Dependencies installation and Microsoft Windows use tips.
-3.- Sintax.
-4.- Options.
-5.- Examples of use.
+* Introduction.
+* Dependencies installation and Microsoft Windows use tips.
+* Sintax.
+* Options.
+* Examples of use.
 
-############################################################### [ Introduction ] ################################################################
-
+# Introduction
 
 Dumpzilla application is developed in Python 3.x and has as purpose extract all forensic interesting information of Firefox, Iceweasel and Seamonkey browsers to be analyzed. Due to its Python 3.x developement, might not work properly in old Python versions, mainly with certain characters. Works under Unix and Windows 32/64 bits systems. Works in command line interface, so information dumps could be redirected by pipes with tools such as grep, awk, cut, sed... Dumpzilla allows to visualize following sections, search customization and extract certain content.
 
@@ -24,6 +23,8 @@ Dumpzilla application is developed in Python 3.x and has as purpose extract all 
  - SSL Certificates added as a exception.
  - Session data (Webs, reference URLs and text used in forms).
  - Visualize live user surfing, Url used in each tab / window and use of forms. 
+ - Python Regular Expressions support to search.
+ - Possibility of obtaining output in JSON files, one per section.
 
 Dumpzilla will show SHA256 hash of each file to extract the information and finally a summary with totals.
 Sections which date filter is not possible: DOM Storage, Permissions / Preferences, Addons, Extensions, Passwords/Exceptions, Thumbnails and Session 
@@ -32,93 +33,59 @@ To use a cache data extraction application (for example MozCache) is recommend t
 MozCache: : http://mozcache.sourceforge.net/
 
 
-####################################################### [ Tips and install dependencies ] #######################################################
+# Tips and install dependencies
+
+## Dependencies:
+
+* Python 3.x (GNU/Linux Repositories or http://www.python.org/download/)
+* Unix Systems with UTF-8 locale /  Windows Systems
+* Python Magic Module: https://github.com/ahupp/python-magic
+
+## Install Magic Module in Windows:
+
+* Install Magic Module: https://github.com/ahupp/python-magic (`python setup.py install`)
+* Get the GnuWin32 File utility (Binaries and Dependencies): http://gnuwin32.sourceforge.net/packages/file.htm
+* Place magic1.dll from the Binaries package into your C:\windows\system32 directory. 
+* Put "magic" from the Binaries package into your C:\windows\system32 directory.
+* Place zlib1.dll and regex2.dll from the Dependencies package into your system32 directory.
 
 
-Dependencies:
-============
-
-- Python 3.x (GNU/Linux Repositories or http://www.python.org/download/)
-- Unix Systems with UTF-8 locale /  Windows Systems
-- Python Magic Module: https://github.com/ahupp/python-magic
-
-
-Install Magic Module in Windows:
-===============================
-
-1.- Install Magic Module: https://github.com/ahupp/python-magic (python setup.py install)
-2.- Get the GnuWin32 File utility (Binaries and Dependencies): http://gnuwin32.sourceforge.net/packages/file.htm
-3.- Place magic1.dll from the Binaries package into your C:\windows\system32 directory. 
-4.- Put "magic" from the Binaries package into your C:\windows\system32 directory.
-5.- Place zlib1.dll and regex2.dll from the Dependencies package into your system32 directory.
-
-
-Windows Console Tips:
-====================
+## Windows Console Tips:
 
 In Windows command line:
-
+```bash
 set PYTHONIOENCODING=UTF-8
+```
 
-Why? http://wiki.python.org/moin/PrintFails#Windows
+Read: http://wiki.python.org/moin/PrintFails#Windows
 
 Ok, but I still see strange characters in the console !!
 
-Solution 1: Redirect output to a file (>)
-Solution 2: Unix is Sexy
+* **Solution 1**: Redirect output to a file (>)
+* **Solution 2**: Unix is Sexy
 
-
-Install Magic Module in Unix:
-============================
+## Install Magic Module in Unix.
 
 Download Magic Module: https://github.com/ahupp/python-magic
-
+```bash
 $ cd python-magic-master/
 # python setup.py install
+```
 
+# Sintax
 
-################################################################# [ Sintax ] ##################################################################
-
-
-Dumpzilla command line:
-======================
+## Dumpzilla command line.
 
 Locate the profile browser directory which will for audit:
+```
+* Windows: `C:\Documents and Settings\xx\Application Data\Mozilla\Firefox\Profiles\xxxx.default`
+* Unix: `$HOME/.mozilla/firefox/xxxx.default/`
+```
 
- - Windows: 'C:\Documents and Settings\xx\Application Data\Mozilla\Firefox\Profiles\xxxx.default'
- - Unix: '$HOME/.mozilla/firefox/xxxx.default/'
+**Sintax**: `python dumpzilla.py browser_profile_directory [Options]`
 
-Sintax: python dumpzilla.py browser_profile_directory [Options]
-
-
-Options:
-
---All (Show everything but the DOM data. Doesn't extract thumbnails or HTML 5 offline)
---Cookies [-showdom -domain <string> -name <string> -hostcookie <string> -access <date> -create <date> -secure <0/1> -httponly <0/1> -range_last -range_create <start> <end>]
---Permissions [-host <string>]
---Downloads [-range <start> <end>]
---Forms	[-value <string> -range_forms <start> <end>]
---History [-url <string> -title <string> -date <date> -range_history <start> <end> -frequency]
---Bookmarks [-range_bookmarks <start> <end>]
---Cacheoffline [-range_cacheoff <start> <end> -extract <directory>]
---Thumbnails [-extract_thumb <directory>]
---Range <start date> <end date>
---Addons
---Passwords (Decode only in Unix)
---Certoverride
---Session
---Watch [-text <string>] (Only Unix: Show in daemon mode the URLs and text form in real time. -text' Option allow filter,  support all grep Wildcards. Exit: Ctrl + C).
-
-Wildcards: '%'  Any string of any length (Including zero length)
-           '_'  Single character
-	   '\'  Escape character
-
-Date syntax: YYYY-MM-DD HH:MM:SS
-
-
-################################################################# [ Options ] ##################################################################
-
-
+## Options:
+```
 --All                             Show all except DOM data and do not extract content (thumbnails or HTML5 offline cache)
 
 --Cookies                         Show cookies and DOM storage if is specified.
@@ -182,18 +149,14 @@ Date syntax: YYYY-MM-DD HH:MM:SS
 --Watch                           Show in daemon mode the URLs and text form in real time. To finish: Ctrl + C
                                   Edit line 18 with Python3.x path on "python3_path". Example: python3_path = /usr/bin/python3.3
 
-  -text <string>                  Filter by text strings, (grep Wildcards support). Example: --Watch -text  "yahoo\|live\|gmail"
+  -text <string>                  Filter by text strings, (grep Wildcards support). Example: --Watch -text  "yahoo\|live\|gmail"```
 
+# Examples of use
 
-############################################################# [ Examples of use ] ############################################################### 
-
-
-=====================================
-Cookies with Wildcards and data range:
-=====================================
+## Cookies with Wildcards and data range:
 
 These commands have the same output:
-
+```
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 02:35 -name GAPS
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 02:35:1% -name _AP%
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 2013-0_-04 %:35:1% -name %A__ -hostcookie www.google.com
@@ -209,9 +172,10 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 2013-0_-04 %:35:1% 
 	Creation Time: 2013-03-04 02:35:14
 	Secure: 0
 	HttpOnly: 1
+```
 
 This command print domains and their DOM data with accessed cookies between two given dates.
-
+```
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -domain google%  -range_last "2013-03-04 01:28:09" "2013-03-04 01:28:51" -secure 0 -httponly 0 -showdom
 
 	Domain: google.de
@@ -227,14 +191,12 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -domain google%  -range_las
 
 	Domain: secure.shared.live.com
 	DOM data: 1361915953829
+```
 
+## Use of escape characters to filter:
 
-==================================
-Use of escape characters to filter:
-==================================
-
-Not using escape characters:
-
+**Not using escape characters**:
+```
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name "_ag%"
 
 	Domain: objectmix.com
@@ -259,10 +221,10 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name "_ag%"
 	Creation Time: 2013-03-04 14:44:55
 	Secure: 0
 	HttpOnly: 0
+```
 
-
-Using escape characters (two ways, same output)
-
+**Using escape characters** (two ways, same output).
+```
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name "\_ag%"
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name \\_ag%
 
@@ -276,14 +238,12 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name \\_ag%
 	Creation Time: 2013-03-04 14:44:13
 	Secure: 0
 	HttpOnly: 0
+```
 
-
-==================================================================
-Audit real time surfing filtering Yahoo, hotmail and Gmail content:
-==================================================================
+## Audit real time surfing filtering Yahoo, hotmail and Gmail content:
 
 Remember that "-text" option of "--Watch" can use grep wildcards. This command prints all the windows / tabs that contain "-text".
-
+```
 $ python3.2 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Watch -text  "yahoo\|live\|gmail"
 
 	Title: Redactar - luser1985@gmail.com - Gmail
@@ -302,12 +262,11 @@ $ python3.2 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Watch -text  "yahoo
 	Title: A password is not enough
 	URL: https://account.live.com/Proofs/Manage?ru=https://login.live.com/login.srf%3flc%3d3082%26sf%3d1%26id%36%26cbcxt%3dmai%2mspp_shared%3d1%26seclog%3d0%26wa%3dwsignin1.0%26wp%6ru%3dhttp://mail.live.com/default.aspx&mkt=ES-ES&uiflavor=web&id=6455&lqsp=ntprob%3d-1&mpcxt=AFP&oru=http://mail.live.com/default.aspx&lmif=100
 	Form: {'Question': {'selectedIndex': 0, 'value': '0'}, 'DisplayPhoneNumber': '650457892', 'EmailAddress': 'recovery@hotmail.com', 'DisplayPhoneCountryISO': {'selectedIndex': 60, 'value': 'ES'}}
+```
 
+## Combining mutiple options:
 
-=========================
-Combining mutiple options:
-=========================
-
+```
 $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies  -access "16:32:18" --Permissions -host addons.cdn.mozilla.net --History -date "14:27:32"
 
 	Execution time: 2013-03-05 18:55:23.691384
@@ -394,12 +353,11 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Cookies  -access "16:32:18" --Permi
 	WARNING: For show the DOM storage data , use the option -showdom
 	Total Permissions: 2
 	Total urls in History: 1
-	
+```
 
-================================
-Get the Passwords (NO python3.x):
-================================
+## Get the Passwords
 
+```
 Show configured webs in order to not save credentials, encoded credentials and their decoded. (Only executing dumpzilla under 2.x brach)
 
 $ python2.7 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Passwords
@@ -454,14 +412,12 @@ $ python2.7 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Passwords
 
 	Total passwords: 2
 	Total passwords decode: 2
+```
 
-
-========================
-Dumpzilla with grep pipe:
-========================
+## Dumpzilla with grep pipe
 
 Show installed extensions and paths in C:\ (Windows) used by their. 
-
+```
 $ python3.2 dumpzilla.py .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:" 
 
 	Type: theme
@@ -477,9 +433,10 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:"
 	--
 	APP: chrome://exif/content/exif.xul#history-loc-1
 	URL/PATH: C:\DocumentsandSettings\AllUsers\Documents\Porn\Sandra_2011\ricorico.jpg"
+```
 
-
-################################################################# [ CopyLeft ] ##################################################################
-
+# CopyLeft
+```
 License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
 This is free software: you are free to change and redistribute it.  There is NO WARRANTY, to the extent permitted by law.
+```
