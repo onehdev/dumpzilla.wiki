@@ -30,6 +30,7 @@ Dumpzilla will show SHA256 hash of each file to extract the information and fina
 Sections which date filter is not possible: DOM Storage, Permissions / Preferences, Addons, Extensions, Passwords/Exceptions, Thumbnails and Session 
 
 To use a cache data extraction application (for example MozCache) is recommend to complete the browser forensic analysis.
+
 MozCache: : http://mozcache.sourceforge.net/
 
 
@@ -149,7 +150,8 @@ Locate the profile browser directory which will for audit:
 --Watch                           Show in daemon mode the URLs and text form in real time. To finish: Ctrl + C
                                   Edit line 18 with Python3.x path on "python3_path". Example: python3_path = /usr/bin/python3.3
 
-  -text <string>                  Filter by text strings, (grep Wildcards support). Example: --Watch -text  "yahoo\|live\|gmail"```
+  -text <string>                  Filter by text strings, (grep Wildcards support). Example: --Watch -text  "yahoo\|live\|gmail"
+```
 
 # Examples of use
 
