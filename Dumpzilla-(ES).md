@@ -10,7 +10,7 @@
 
 La aplicación dumpzilla está desarrollada en Python 3.x y tiene como finalidad extraer toda la información de interés forense de los navegadores Firefox, Iceweasel y Seamonkey para su posterior análisis. Al haberse desarrollado de forma compatible con la rama 3.x de Python, puede no funcionar correctamente en versiones antiguas de Python, sobre todo al encontrarse con determinados caracteres. Corre bajo sistemas Unix y windows 32/64 bits.
 
-La aplicación funciona bajo linea de comandos y por lo tanto el volcado de información puede ser retomado mediante tuberías por herramientas como grep, awk, cut, sed,... Dumpzilla permite visualizar los siguientes apartados, personalizar las busquedas y extraer determinados contenidos.
+La aplicación funciona bajo linea de comandos y por lo tanto el volcado de información puede ser retomado mediante tuberías por herramientas como grep, awk, cut, sed,... Las expresiones regulares de python pueden ser también utilizadas desde dumpzilla. Dumpzilla permite visualizar los siguientes apartados, personalizar las búsquedas y extraer determinados contenidos.
 
 * Cookies + DOM Storage (HTML 5).
 * Preferencias del usuario (Permisos de dominios, configuración de proxys, certificados revocados...).
@@ -25,12 +25,13 @@ La aplicación funciona bajo linea de comandos y por lo tanto el volcado de info
 * Certificados SSL añadidos como excepciones.
 * Datos de sesiones (Webs, URLs de referencia y texto usado en los formularios).
 * Visualizar la navegación del usuario en tiempo real, URL usada en cada pestaña / ventana y uso de formularios. 
-* Posibilidad de ontener la salida en ficheros JSON, uno por sección.
+* Posibilidad de obtener la salida en ficheros JSON, uno por sección.
 * Uso de expresiones regulares para filtrar por campos.
 
-Dumpzilla muestra el hash SHA256 de cada fichero utilizado para extraer la información y al final de la extracción, un resumen con los totales. Apartados que no pueden ser filtrados por fechas: DOM Storage, Permisos / Preferencias, Addons, Extensions, Passwords/Exceptions, Thumbnails y Session 
+Dumpzilla muestra el hash SHA256 de cada fichero utilizado para extraer la información y al final de la extracción, un resumen con los totales. Apartados que no pueden ser filtrados por fechas: DOM Storage, Permisos / Preferencias, Addons, Extensions, Passwords/Exceptions, Thumbnails y Session.
 
 Para completar el análisis forense del navegador se recomiendo usar una aplicación de extracción de datos de la cache, como por ejemplo MozCache.
+
 **MozCache**: http://mozcache.sourceforge.net/
 
 # Instalar dependencias y consejos.
@@ -38,7 +39,7 @@ Para completar el análisis forense del navegador se recomiendo usar una aplicac
 ## Dependencias
 
 * Python 3.x (Repositorios o http://www.python.org/download/)
-* Sistemas Unix con locales en UTF-8 / Sistema Micorosoft Windows
+* Sistemas Unix con locales en UTF-8 / Sistema Micorosoft Windows.
 * Python Magic Module: https://github.com/ahupp/python-magic
 
 El módulo "Magic" no es obligatorio, pero si se quiere usar la opción de extracción de la cache offline sin tenerlo instalado, esta fallará.
@@ -60,8 +61,7 @@ set PYTHONIOENCODING=UTF-8
 El CMD de windows no puede representar determinados carateres y mostrará otros en su lugar.
 
 Solución 1: Redirigir la salida a un fichero (>) y posteriormente visualizarlo.
-Solución 2: Unix es Sexy
-
+Solución 2: Usar Linux (Unix es Sexy).
 
 ## Instalar el módulo Magic en Unix
 
@@ -70,16 +70,6 @@ Descargar: https://github.com/ahupp/python-magic
 $ cd python-magic-master/
 # python setup.py install
 ```
-
-**Configurar la ruta a la rama 3 de Python**
-
-En la linea 18 se encuentra la variable "python3_path", su valor debe contener la ruta a la versión de Python 3.x que se tenga instalada.
-Ejemplo: 
-```bash
-python3_path = "/usr/bin/python3.2"
-```
-Si esta variable no tiene la ruta correcta, la opción `--Watch` no funcionará.
-
 
 # Sintaxis
 
@@ -94,70 +84,86 @@ Localizar el directorio del perfil del navegador a auditar:
 
 ## Opciones
 ```
---All                             Muestra todo menos los datos DOM y tampoco extrae contenidos (thumbnails o HTML5 offline cache)
+ --Addons   Muestra los Addons / Extensiones usados en el navegador junto las rutas y URLs usadas por los mismos.
 
---Cookies                         Muestra las cookies y el almacenamiento DOM si se especifica.
 
-  -showdom                        Muestra los datos almacenados DOM y las cookies.
-  -domain <string>                Filtra por nombre de dominio (Soporta Wildcards).
-  -name <string>                  Filtra por nombre de la cookie (Soporta Wildcards).
-  -hostcookie <string>            Filtra por Vhost (Soporta Wildcards).
-  -access <date>                  Filtra la fecha de acceso (Soporta Wildcards).
-  -create <date>                  Filtra por fecha de creación (Soporta Wildcards).
-  -secure <0/1>                   Filtra por cookies con la flag secure activada 1:Sí / 0:No.
-  -httponly <0/1>                 Filtra por tipo HttpOnly 1:Sí / 0:No.
-  -range_last <start> <end>       Filtra la fecha del último acceso por rango de fechas (YYYY-MM-DD HH:MM:SS).
-  -range_create <start> <end>     Filtra la fecha de creación por rango de fechas (YYYY-MM-DD HH:MM:SS).
+ --Bookmarks    Muestra los sitios almacenados en Marcadores. 
+  -bm_create_range <start> <end>    Filtra por rango de fechas la creación del marcador (YYYY-MM-DD HH:MM:SS).
+  -bm_last_range <start> <end>      Filtra usando las fechas de la última actualización del marcador (YYYY-MM-DD HH:MM:SS).
 
---Permissions                     Muestra preferecias del usuario y permisos establecidos a determinadas webs.
 
-  -host <string>                  Filtra por dominio (Soporta Wildcards).
+ --Certoverride     Listado de certificados añadidos por el usuario.
 
---Downloads                       Muestra las descargas, también las almacenadas en en el historial y enumera los directorios de descarga.
 
-  -range <start> <end>            Filtra por fechas de inicialización de la descarga (YYYY-MM-DD HH:MM:SS).
+ --Cookies      Muestra las cookies y el almacenamiento DOM si se especifica.
+  -showdom                      Muestra los datos almacenados DOM y las cookies.
+  -domain <string>              Filtra por nombre de dominio (Soporta Wildcards).
+  -name <string>                Filtra por nombre de la cookie (Soporta Wildcards).
+  -hostcookie <string>          Filtra por Vhost (Soporta Wildcards).
+  -access <date>                Filtra la fecha de acceso (Soporta Wildcards).
+  -create <date>                Filtra por fecha de creación (Soporta Wildcards).
+  -secure <0/1>                 Filtra por cookies con la flag secure activada 1:Sí / 0:No.
+  -httponly <0/1>               Filtra por tipo HttpOnly 1:Sí / 0:No.
+  -range_last <start> <end>     Filtra la fecha del último acceso por rango de fechas (YYYY-MM-DD HH:MM:SS).
 
---Forms                           Muestra datos de formularios utilizados y texto escrito en los mismos (Email, comentarios, búsquedas,...).
 
-  -value <string>                 Filtra el texto escrito en un formulario (Soporta Wildcards).
-  -range_forms <start> <end>      Filtra la fecha de uso del formulario por rango de fechas (YYYY-MM-DD HH:MM:SS).
+ --Downloads    Lista las descargas, también las almacenadas en en el historial y enumera los directorios de descarga.
+   -range <start> <end>     Filtra por fechas de inicialización de la descarga (YYYY-MM-DD HH:MM:SS).
 
---History                         Muestra las web visualizadas.
 
-  -url <string> 		  Filtra por la URL (Soporta Wildcards).
-  -title <title>                  Filtra por "title" de la web (Soporta Wildcards).
-  -date <date>                    Filtra la fecha de acceso (Soporta Wildcards).
-  -range_history <start> <end>    Filtra la fecha de visualización por rango de fechas (YYYY-MM-DD HH:MM:SS).
-  -frequency                      Muestra los sitios más visitados primero.
+ --Export <directory>   Exporta la salida en forma de ficheros JSON, uno por sección.
 
---Bookmarks                       Muestra los sitios almacenados en Marcadores.
 
-  -range_bookmarks <start> <end>  Filtra la última actualización / instalación por rango de fechas (YYYY-MM-DD HH:MM:SS).
+ --Forms     Muestra datos de formularios utilizados y texto escrito en los mismos (Email, comentarios, búsquedas,...).
+   -value <string>          	Filtra el texto escrito en un formulario (Soporta Wildcards).   
+   -forms_range <start> <end>   Filtra la fecha de uso del formulario por rango de fechas (YYYY-MM-DD HH:MM:SS).
 
---Cacheoffline                    Muestra los dominios que almacenan datos offline (html5) y permite extraer sus datos.
 
-  -range_cacheoff <start> <end>   Filtra la fecha de almacenamiento por rango de fechas (YYYY-MM-DD HH:MM:SS).
-  -extract <directory>            Extrae el contenido de la cache offline al directorio especificado.
+ --Help     Visualiza la ayuda.
 
---Thumbnails                      Extrae los thumbnails que muestra el navegador al arrancar o abrir una nueva pestaña / ventana.
+ --History  Muestra el historial de navegación.
+   -url <string>            		Filtra por la URL (Soporta Wildcards).  
+   -title <string>          		Filtra por "title" de la web (Soporta Wildcards).
+   -date <date>             		Filtra la fecha de acceso (Soporta Wildcards).
+   -history_range <start> <end>     	Filtra la fecha de visualización por rango de fechas (YYYY-MM-DD HH:MM:SS).
+   -frequency               		Muestra los sitios más visitados primero.
 
-  -extract_thumb <directory>      Extrae las imágenes thumbnails (Si existen) al directorio especificado.
 
---Range <start> <end>             Filtra la fecha de Cookies, Downloads, Formularios, historial, Bookmarks y Cache offline por rango (YYYY-MM-DD HH:MM:SS).
-				  No filtra: DOM Storage, Permisos / Preferencias, Addons, Extensions, Passwords/Exceptions, Thumbnails y Session.
+ --OfflineCache     Muestra los dominios que almacenan datos offline (html5) y permite extraer sus datos.
+   -cache_range <start> <end>   Filtra la fecha de almacenamiento por rango de fechas (YYYY-MM-DD HH:MM:SS).
+   -extract <directory>     	Extrae el contenido de la cache offline al directorio especificado.
 
---Addons                          Muestra los Addons / Extensiones usados en el navegador y las rutas / URLs usadas por los mismos.
 
---Passwords                       Muestra los usuarios y passwords guardados, si no se usó clave maestra, los decodifica (Python 2.x).
+ --Preferences      Muestra en pantalla las preferencias del usuario.
 
---Certoverride                    Muestra los certificados SSL añadidos por el usuario.
 
---Session                         Muestra los datos de la última y penúltima sesion. Ultimas Webs y formularios utilizados.
+ --Passwords    Muestra y decodifica las contraseñas. Solicita clave si necesitan de contraseña maestra.
 
---Watch                           Se queda en primer plano mostrando las URLs y formularios de Ventanas / Pestañas según va navegando el usuario, para terminar: Ctrl + C
-                                  Editar la cabecera (Linea 18) indicando la ruta a Python3.x en la variable "python3_path". Ejemplo: python3_path = /usr/bin/python3.3
 
-  -text <string>                  Filtra por cadenas de texto, soporta todas las Wildcards de grep. Ejemplo: --Watch -text  "yahoo\|live\|gmail"
+ --Permissions      Lista los permisos concedidos a páginas web (geolocalización, popups, notificaciones de escritorio, etc).
+   -host <string>       	Permite filtrar por nombre de host.
+   -modif <date>        	Filtra por fecha de modificación de permisos.
+   -modif_range <start> <end>   Filtra por rango de fechas las modificaciones sobre permisos.
+
+
+ --RegExp   Permite el uso de expresiones regulares nativas de python.
+
+
+ --Session  Muestra los datos de la última y penúltima sesión. Últimas Webs y formularios utilizados.
+
+
+ --Summary  Muestra únicamente un resumen estadistico de los datos recabados.
+
+
+ --Thumbnails   Lista los thumbnails que muestra el navegador al arrancar o abrir una nueva pestaña / ventana.
+   -extract_thumb <directory>   Extrae los thumbnails que muestra el navegador al arrancar o abrir una nueva pestaña / ventana.
+
+
+ --Verbosity    Permite especificar un nivel de log para la salida (DEBUG|INFO|WARNING|ERROR|CRITICAL).
+
+
+ --Watch    Se queda en primer plano mostrando las URLs y formularios de Ventanas / Pestañas según va navegando el usuario, para terminar: Ctrl + C
+   -text <string>   Permite filtrar cadenas de texto.
 ```
  
 # Ejemplos de uso.
