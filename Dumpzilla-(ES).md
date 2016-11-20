@@ -106,7 +106,8 @@ Localizar el directorio del perfil del navegador a auditar:
   -create <date>                Filtra por fecha de creación (Soporta Wildcards).
   -secure <0/1>                 Filtra por cookies con la flag secure activada 1:Sí / 0:No.
   -httponly <0/1>               Filtra por tipo HttpOnly 1:Sí / 0:No.
-  -range_last <start> <end>     Filtra la fecha del último acceso por rango de fechas (YYYY-MM-DD HH:MM:SS).
+  -last_range <start> <end>     Filtra mediante rango de fecha del último acceso a la cookie (YYYY-MM-DD HH:MM:SS).
+  -create_range <start> <end>   Filtra mediante rango de fecha de creación de la cookie (YYYY-MM-DD HH:MM:SS).
 
 
  --Downloads    Lista las descargas, también las almacenadas en en el historial y enumera los directorios de descarga.
