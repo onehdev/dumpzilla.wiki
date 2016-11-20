@@ -122,11 +122,11 @@ Localizar el directorio del perfil del navegador a auditar:
  --Help     Visualiza la ayuda.
 
  --History  Muestra el historial de navegación.
-   -url <string>            		Filtra por la URL (Soporta Wildcards).  
-   -title <string>          		Filtra por "title" de la web (Soporta Wildcards).
-   -date <date>             		Filtra la fecha de acceso (Soporta Wildcards).
-   -history_range <start> <end>     	Filtra la fecha de visualización por rango de fechas (YYYY-MM-DD HH:MM:SS).
-   -frequency               		Muestra los sitios más visitados primero.
+   -url <string>                        Filtra por la URL (Soporta Wildcards).  
+   -title <string>                      Filtra por "title" de la web (Soporta Wildcards).
+   -date <date>                         Filtra la fecha de acceso (Soporta Wildcards).
+   -history_range <start> <end>         Filtra la fecha de visualización por rango de fechas (YYYY-MM-DD HH:MM:SS).
+   -frequency                           Muestra los sitios más visitados primero.
 
 
  --OfflineCache     Muestra los dominios que almacenan datos offline (html5) y permite extraer sus datos.
@@ -141,8 +141,8 @@ Localizar el directorio del perfil del navegador a auditar:
 
 
  --Permissions      Lista los permisos concedidos a páginas web (geolocalización, popups, notificaciones de escritorio, etc).
-   -host <string>       	Permite filtrar por nombre de host.
-   -modif <date>        	Filtra por fecha de modificación de permisos.
+   -host <string>               Permite filtrar por nombre de host.
+   -modif <date>                Filtra por fecha de modificación de permisos.
    -modif_range <start> <end>   Filtra por rango de fechas las modificaciones sobre permisos.
 
 
@@ -152,7 +152,7 @@ Localizar el directorio del perfil del navegador a auditar:
  --Session  Muestra los datos de la última y penúltima sesión. Últimas Webs y formularios utilizados.
 
 
- --Summary  Muestra únicamente un resumen estadistico de los datos recabados.
+ --Summary  Muestra únicamente un resumen estadístico de los datos recabados.
 
 
  --Thumbnails   Lista los thumbnails que muestra el navegador al arrancar o abrir una nueva pestaña / ventana.
