@@ -51,7 +51,9 @@ El módulo "Magic" no es obligatorio, pero si se quiere usar la opción de extra
 * Colocar los ficheros "magic1.dll" y "magic" del paquete "Binaries" en "C:\windows\system32".
 * Colocar los ficheros "zlib1.dll" y "regex2.dll" del paquete "Dependencies" en "C:\windows\system32".
 
-## Consejos de uso en Windows (http://wiki.python.org/moin/PrintFails#Windows).
+## Consejos de uso en Windows
+
+**Enlace de interés**: http://wiki.python.org/moin/PrintFails#Windows.
 
 En windows CMD: 
 ```bash
