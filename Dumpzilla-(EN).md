@@ -8,7 +8,7 @@
 
 # Introduction
 
-Dumpzilla application is developed in Python 3.x and has as purpose extract all forensic interesting information of Firefox, Iceweasel and Seamonkey browsers to be analyzed. Due to its Python 3.x developement, might not work properly in old Python versions, mainly with certain characters. Works under Unix and Windows 32/64 bits systems. Works in command line interface, so information dumps could be redirected by pipes with tools such as grep, awk, cut, sed... Dumpzilla allows to visualize following sections, search customization and extract certain content.
+Dumpzilla application is developed in Python 3.x and has as purpose extract all forensic interesting information of Firefox, Iceweasel and Seamonkey browsers to be analyzed. Due to its Python 3.x developement, might not work properly in old Python versions, mainly with certain characters. Works under Unix and Windows 32/64 bits systems. Works in command line interface, so information dumps could be redirected by pipes with tools such as grep, awk, cut, sed... Native python regular expressions can also be used. Dumpzilla allows to visualize following sections, search customization and extract certain content.
 
  - Cookies + DOM Storage (HTML 5).
  - User preferences (Domain permissions, Proxy settings...).
@@ -31,7 +31,7 @@ Sections which date filter is not possible: DOM Storage, Permissions / Preferenc
 
 To use a cache data extraction application (for example MozCache) is recommend to complete the browser forensic analysis.
 
-MozCache: : http://mozcache.sourceforge.net/
+MozCache: http://mozcache.sourceforge.net/
 
 
 # Tips and install dependencies
@@ -87,70 +87,87 @@ Locate the profile browser directory which will for audit:
 
 ## Options:
 ```
---All                             Show all except DOM data and do not extract content (thumbnails or HTML5 offline cache)
+ --Addons   Show browser used Addons / Extensions and paths / URLs.
 
---Cookies                         Show cookies and DOM storage if is specified.
 
-  -showdom                        Show DOM stored data and cookies.
-  -domain <string>                Filter by domain name (Wildcards support).
-  -name <string>                  Filter by cookie name (Wildcards support).
-  -hostcookie <string>            Filter by Vhost (Wildcards support).
-  -access <date>                  Filter by access date (Wildcards support).
-  -create <date>                  Filter by creation date (Wildcards support).
-  -secure <0/1>                   Filter by cookies with secure flag secure enabled 0:Yes / 1:No.
-  -httponly <0/1>                 Filter by HttpOnly type 1:Yes / 0:No.
-  -range_last <start> <end>       Filter last access date by range (YYYY-MM-DD HH:MM:SS).
-  -range_create <start> <end>     Filter data creation date by range (YYYY-MM-DD HH:MM:SS).
+ --Bookmarks    Show stored sites in bookmarks. 
+  -bm_create_range <start> <end>    Filter the installation by date range (YYYY-MM-DD HH:MM:SS).
+  -bm_last_range <start> <end>      Filter last update by date range (YYYY-MM-DD HH:MM:SS).
 
---Permissions                     Show user preferences and permissions set on certain webs.
 
-  -host <string>                  Filter by domain (Wildcards support).
+ --Certoverride     Show added SSL certificates.
 
---Downloads                       Show the downloads, also history stored, and list directories download.
 
-  -range <start> <end>            Filter by download initialization dates (YYYY-MM-DD HH:MM:SS).
+ --Cookies      Show cookies and DOM storage if is specified.
+  -showdom                      Show DOM stored data and cookies.
+  -domain <string>              Filter by domain name (Wildcards support).
+  -name <string>                Filter by cookie name (Wildcards support).
+  -hostcookie <string>          Filter by Vhost (Wildcards support).
+  -access <date>                Filter by access date (Wildcards support).
+  -create <date>                Filter by creation date (Wildcards support).
+  -secure <0/1>                 Filter by cookies with secure flag secure enabled 0:Yes / 1:No.
+  -httponly <0/1>               Filter by HttpOnly type 1:Yes / 0:No.
+  -last_range <start> <end>     Filter last access date by range (YYYY-MM-DD HH:MM:SS).
+  -create_range <start> <end>   Filter the create date by range (YYYY-MM-DD HH:MM:SS).
 
---Forms                           Show used forms data and written text in them (Email, comments, searches,...).
 
-  -value <string>                 Filter written text in a form (Wildcards support).
-  -range_forms <start> <end>      Filter form used date by range (YYYY-MM-DD HH:MM:SS).
+ --Downloads    Show the downloads, also history stored, and list directories download.
+   -range <start> <end>     Filter by download initialization dates (YYYY-MM-DD HH:MM:SS).
 
---History                         Show visualized webs.
 
-  -url <string>                   Filter by URL (Wildcards support).
-  -title <title>                  Filter by web "title" (Wildcards support).
-  -date <date>                    Filter by access date (Wildcards support).
-  -range_history <start> <end>    Filter visualization date by range (YYYY-MM-DD HH:MM:SS).
-  -frequency                      Show most visited sites first.
+ --Export <directory>   Output to JSON files.
 
---Bookmarks                       Show stored sites in bookmarks.
 
-  -range_bookmarks <start> <end>  Filter last update / installation by date range (YYYY-MM-DD HH:MM:SS).
+ --Forms     Show used forms data and written text in them (Email, comments, searches,...).
+   -value <string>          	Filter written text in a form (Wildcards support).   
+   -forms_range <start> <end>   Filter form used date by range (YYYY-MM-DD HH:MM:SS).
 
---Cacheoffline                    Show which domains store offline data (html5) and allow extract their data.
 
-  -range_cacheoff <start> <end>   Filter stored date by range (YYYY-MM-DD HH:MM:SS).
-  -extract <directory>            Extract offline cache content to specified directory.
+ --Help     Display this help and exit
 
---Thumbnails                      Extract browser start or new tab/window thumbnails.
+ --History  Show visualized webs.
+   -url <string>                        Filter by URL (Wildcards support).  
+   -title <string>                      Filter by web "title" (Wildcards support).
+   -date <date>                         Filter by access date (Wildcards support).
+   -history_range <start> <end>         Filter visualization date by range (YYYY-MM-DD HH:MM:SS).
+   -frequency                           Show most visited sites first.
 
-  -extract_thumb <directory>      Extract thumbnails pictures (If exist) to specified directory.
 
---Range <start> <end>             Filter Cookies, Downloads, Forms, history, Bookmarks and offline Cache date by range (YYYY-MM-DD HH:MM:SS).
-				  Do not filter: DOM Storage, Permissions / Preferences, Addons, Extensions, Passwords/Exceptions, Thumbnails and  Session.
+ --OfflineCache     Show which domains store offline data (html5) and allow extract their data.
+   -cache_range <start> <end>   Filter stored date by range (YYYY-MM-DD HH:MM:SS).
+   -extract <directory>     	Extract offline cache content to specified directory.
 
---Addons                          Show browser used Addons / Extensions and paths / URLs.
 
---Passwords                       Show stored users and passwords, and decode it (if master key was not used).(Python 2.x)
+ --Preferences      Show user preferences.
 
---Certoverride                    Show added SSL certificates.
 
---Session                         Show last and next-to-last session data. Last Webs and used forms.
+ --Passwords    Show and decode stored users and passwords (No master password).
 
---Watch                           Show in daemon mode the URLs and text form in real time. To finish: Ctrl + C
-                                  Edit line 18 with Python3.x path on "python3_path". Example: python3_path = /usr/bin/python3.3
 
-  -text <string>                  Filter by text strings, (grep Wildcards support). Example: --Watch -text  "yahoo\|live\|gmail"
+ --Permissions      Show permissions set on certain webs.
+   -host <string>               Filter by domain (Wildcards support).
+   -modif <date>                Filter by modification date (Wildcards support).
+   -modif_range <start> <end>   Filter modification date by range (YYYY-MM-DD HH:MM:SS).
+
+
+ --RegExp   Activate Python regular expressions support.
+
+
+ --Session  Show last and next-to-last session data. Last Webs and used forms.
+
+
+ --Summary  Shows as output a summarization of the results.
+
+
+ --Thumbnails   Extract browser start or new tab/window thumbnails.
+   -extract_thumb <directory>   Extract thumbnails pictures (If exist) to specified directory.
+
+
+ --Verbosity    Log level in output: DEBUG|INFO|WARNING|ERROR|CRITICAL.
+
+
+ --Watch    Show in daemon mode the URLs and text form in real time. To finish: Ctrl + C.
+   -text <string>   Filter text.
 ```
 
 # Examples of use
