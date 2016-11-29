@@ -73,6 +73,7 @@ En la sección releases hay paquetes .deb, rpm y PKGBBUILD para su descarga.
 
 ```{r, engine='bash'}
 ########## Opción 1.
+
 sudo dpkg -i dumpzilla_26.11.2014-1.deb
 # Si se quieren instalar dependencias incumplidas.
 # sudo apt-get install -f
