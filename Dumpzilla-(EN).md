@@ -33,18 +33,16 @@ To use a cache data extraction application (for example MozCache) is recommend t
 
 MozCache: http://mozcache.sourceforge.net/
 
+### Requirements:
 
-# Tips and install dependencies
+* Python 3.x.
+* Python Magic Module: https://github.com/ahupp/python-magic (Optional).
 
-## Dependencies:
+# Install dumpzilla in Windows.
 
-* Python 3.x (GNU/Linux Repositories or http://www.python.org/download/)
-* Unix Systems with UTF-8 locale /  Windows Systems
-* Python Magic Module: https://github.com/ahupp/python-magic
+## Install Magic Module in Windows (optional).
 
-## Install Magic Module in Windows:
-
-* Install Magic Module: https://github.com/ahupp/python-magic (`python setup.py install`)
+* Install Magic Module: https://github.com/ahupp/python-magic (`python setup.py install`).
 * Get the GnuWin32 File utility (Binaries and Dependencies): http://gnuwin32.sourceforge.net/packages/file.htm
 * Place magic1.dll from the Binaries package into your C:\windows\system32 directory. 
 * Put "magic" from the Binaries package into your C:\windows\system32 directory.
@@ -64,13 +62,41 @@ Ok, but I still see strange characters in the console !!
 
 * **Solution 1**: Redirect output to a file (>)
 * **Solution 2**: Unix is Sexy
+# Instalar dumpzilla en GNU/Linux.
 
-## Install Magic Module in Unix.
+### Install dumpzilla in Debian, Ubuntu, LinuxMint, etc
 
-Download Magic Module: https://github.com/ahupp/python-magic
-```bash
-$ cd python-magic-master/
-# python setup.py install
+```{r, engine='bash'}
+########## Option 1.
+sudo dpkg -i dumpzilla_26.11.2014-1.deb
+# sudo apt-get install -f
+ 
+########## Option 2. (apt)
+
+# The .deb package must be in /var/cache/apt/archives/
+apt-get install dumpzilla
+```
+
+### Install dumpzilla in RedHat, Fedora, CentOS, Mageia, etc.
+```{r, engine='bash'}
+# CentOS / Redhat / Fedora.
+yum install dumpzilla.XX.XX.XX-X.rpm
+
+# Fedora.
+dnf localinstall dumpzilla.XX.XX.XX-X.rpm
+
+# Mageia.
+rpmi.update -a
+urpmi --auto-select dumpzilla.XX.XX.XX-X.rpm
+```
+
+### Install dumpzilla in Arch.
+```{r, engine='bash'}
+# yaourt package manager.
+yaourt dumpzilla
+
+# Creating a package and installing it from the PKGBUILD file.
+yaourt -P ./dumpzilla_arch -i
 ```
 
 # Sintax
