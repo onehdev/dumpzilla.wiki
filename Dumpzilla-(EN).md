@@ -64,10 +64,26 @@ Ok, but I still see strange characters in the console !!
 * **Solution 2**: Unix is Sexy
 # Instalar dumpzilla en GNU/Linux.
 
+### Execute / Install dumpzilla manually.
+```{r, engine='bash'}
+tar -zxvf dumpzilla-XX.XX.XX-X.tgz
+cp dumpzilla-XX.XX.XX-X
+
+# Execute the script dumpzilla.py
+# python dumpzilla.py
+
+# Installation.
+mv dumpzilla.py /usr/bin/
+chmod 755 /usr/bin/dumpzilla
+mv dumpzilla /usr/share/bash-completion/completions/
+. /usr/share/bash-completion/completions/dumpzilla
+```
+
 ### Install dumpzilla in Debian, Ubuntu, LinuxMint, etc
 
 ```{r, engine='bash'}
 ########## Option 1.
+
 sudo dpkg -i dumpzilla_26.11.2014-1.deb
 # sudo apt-get install -f
  
