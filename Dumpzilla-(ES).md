@@ -69,6 +69,16 @@ En la sección releases hay paquetes .deb, rpm y PKGBBUILD para su descarga.
 
 # Instalar dumpzilla en GNU/Linux.
 
+### Ejecutar / Instalar dumpzilla manualmente.
+```{r, engine='bash'}
+tar -zxvf dumpzilla-XX.XX.XX-X.tgz
+cp dumpzilla-XX.XX.XX-X
+# python dumpzilla.py
+mv dumpzilla.py /usr/bin/
+chmod 755 /usr/bin/dumpzilla
+mv dumpzilla /usr/share/bash-completion/completions/
+. /usr/share/bash-completion/completions/dumpzilla
+```
 ### Instalar dumpzilla en Debian, Ubuntu, LinuxMint, y demás distribuciones con paquetes DEB.
 
 ```{r, engine='bash'}
