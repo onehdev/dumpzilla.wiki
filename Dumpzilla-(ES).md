@@ -34,15 +34,15 @@ Para completar el análisis forense del navegador se recomiendo usar una aplicac
 
 **MozCache**: http://mozcache.sourceforge.net/
 
-# Instalar dependencias y consejos.
-
 ## Dependencias
 
 * Python 3.x (Repositorios o http://www.python.org/download/)
 * Sistemas Unix con locales en UTF-8 / Sistema Micorosoft Windows.
-* Python Magic Module: https://github.com/ahupp/python-magic
+* Python Magic Module: https://github.com/ahupp/python-magic (opcional).
 
 El módulo "Magic" no es obligatorio, pero si se quiere usar la opción de extracción de la cache offline sin tenerlo instalado, esta fallará.
+
+# Instalar dumpzilla en Windows.
 
 ## Instalar el módulo Magic en Windows
 
@@ -51,7 +51,7 @@ El módulo "Magic" no es obligatorio, pero si se quiere usar la opción de extra
 * Colocar los ficheros "magic1.dll" y "magic" del paquete "Binaries" en "C:\windows\system32".
 * Colocar los ficheros "zlib1.dll" y "regex2.dll" del paquete "Dependencies" en "C:\windows\system32".
 
-## Consejos de uso en Windows
+## Consejos de uso en Windows.
 
 **Enlace de interés**: http://wiki.python.org/moin/PrintFails#Windows.
 
@@ -62,15 +62,47 @@ set PYTHONIOENCODING=UTF-8
 
 El CMD de windows no puede representar determinados carateres y mostrará otros en su lugar.
 
-Solución 1: Redirigir la salida a un fichero (>) y posteriormente visualizarlo.
-Solución 2: Usar Linux (Unix es Sexy).
+* Solución 1: Redirigir la salida a un fichero (>) y posteriormente visualizarlo.
+* Solución 2: Usar Linux (Unix es Sexy).
 
-## Instalar el módulo Magic en Unix
+En la sección releases hay paquetes .deb, rpm y PKGBBUILD para su descarga.
 
-Descargar: https://github.com/ahupp/python-magic
-```bash
-$ cd python-magic-master/
-# python setup.py install
+# Instalar dumpzilla en GNU/Linux.
+
+### Instalar dumpzilla en Debian, Ubuntu, LinuxMint, y demás distribuciones con paquetes DEB.
+
+```{r, engine='bash'}
+########## Opción 1.
+sudo dpkg -i dumpzilla_26.11.2014-1.deb
+# Si se quieren instalar dependencias incumplidas.
+# sudo apt-get install -f
+ 
+########## Opción 2. (apt)
+
+# Mover el paquete .deb a /var/cache/apt/archives/
+apt-get install dumpzilla
+```
+
+### Instalar dumpzilla en RedHat, Fedora, CentOS, Mageia y otras distribuciones con paquetes RPM.
+```{r, engine='bash'}
+# CentOS / Redhat / Fedora.
+yum install dumpzilla.XX.XX.XX-X.rpm
+
+# Fedora.
+dnf localinstall dumpzilla.XX.XX.XX-X.rpm
+
+# Mageia.
+rpmi.update -a
+urpmi --auto-select dumpzilla.XX.XX.XX-X.rpm
+```
+
+### Instalar dumpzilla en Arch y derivadas.
+```{r, engine='bash'}
+# Usando directamente yaourt.
+yaourt dumpzilla
+
+# Creando un paquete e instalándolo a partir del fichero PKGBUILD.
+yaourt -P ./dumpzilla_arch -i
 ```
 
 # Sintaxis
