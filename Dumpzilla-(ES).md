@@ -221,88 +221,76 @@ Localizar el directorio del perfil del navegador a auditar:
 
 ## Cookies con Wildcards y rangos de fechas:
 
-Estos comandos muestran el mismo resultado:
+Buscar Cookies filtrando el año de creación, nombre y uso del flag httponly.
 ```bash
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 02:35 -name GAPS
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 02:35:1% -name _AP%
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 2013-0_-04 %:35:1% -name %A__ -hostcookie www.google.com
+dumpzilla 8wkejxi8.default/ --Cookies -httponly 0 -name ST-1%  -create 2016%
 
-
-	Domain: google.com
-	Host: www.google.com
-	Name: GAPS
-	Value: 1:IvFZXoV-6ihRuP658dfr7FjLQcnrhw:0X5FWx6hkt0Fp77C
-	Path: /accounts
-	Expiry: 2015-03-04 02:35:14
-	Last acess: 2013-03-04 02:35:14
-	Creation Time: 2013-03-04 02:35:14
-	Secure: 0
-	HttpOnly: 1
+Domain: youtube.com
+Host: .youtube.com
+Name: ST-1sga82r
+Value: csn=Pqo9WIHqHoTPiAbs1YCwDQ&itct=CEcQ3DAYASITCIH4hrnNzt0CFYQnwgod7CoA1ik0JFIQcmFwIHJlY3BtaWxhdGlvbg
+Path: /
+Expiry: 2019-11-29 19:43:40
+Last Access: 2016-11-29 19:43:35
+Creation Time: 2016-11-29 19:43:35
+Secure: No
+HttpOnly: No
 ```
 Este comando visualiza los dominios y sus datos DOM junto con las Cookies accedidas entre dos fechas dadas.
 ```bash
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -domain google%  -range_last "2013-03-04 01:28:09" "2013-03-04 01:28:51" -secure 0 -httponly 0 -showdom
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --Cookies -domain google%  -last_range "2016-03-04 01:28:09" "2016-11-04 01:28:51" -secure 0 -httponly 0 -showdom | less
 
-	Domain: google.de
-	Host: .google.de
-	Name: PREF
-	Value: ID=e59d6b724e975713:U=ed7938110e81ef61:FF=0:LD=en:TM=1361492092:LM=1361492092:S=XE3J6pRySWKjnNuT
-	Path: /
-	Expiry: 2015-02-22 01:14:52
-	Last acess: 2013-03-04 01:28:11
-	Creation Time: 2013-02-22 01:14:52
-	Secure: 0
-	HttpOnly: 0
+Domain: googleusercontent.com
+Host: webcache.googleusercontent.com
+Name: spu_box_1453
+Value: true
+Path: /
+Expiry: 2016-11-29 23:57:01
+Last Access: 2016-10-30 23:57:01
+Creation Time: 2016-10-30 23:57:01
+Secure: No
+HttpOnly: No
 
-	Domain: secure.shared.live.com
-	DOM data: 1361915953829
+====================================================================================================
+DOM Storage          [SHA256 hash: 9a5c525784821eaa9ccf694aff0e2f159cbdef2078e67f0d07550dbb9c83c63c]
+====================================================================================================
+
+Domain: accounts.firefox.com
+DOM data: 1
+
+Domain: self-repair.mozilla.org
+DOM data: {"flows":{},"lastRun":0}
+
+Domain: accounts.firefox.com
+DOM data: "4a1235a1-335b-48d9-ad43-cdf7bb8146bd"
+
 ```
 
-## Uso de caracteres de escape para filtrar:
+## Uso de expresiones regulares
 
-**Sin usar caracter de escape**:
+**Usar expresiones regulares para detectar inyecciones sql**:
 ```bash
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name "_ag%"
+dumpzilla 8wkejxi8.default --RegExp --History  -url  "(union.*select|\;.SELECT|\;.DECLARE|FROM*DUAL|and.true|and.false|/\*/\*|select.char|\).or.\(|@@|AND.ISNULL|WAITFOR.DELAY|\'.\|\|.\'|load_file|INTO_OUTFILE|INTO_DUMPFILE|\.\./\.\./)"
 
-	Domain: objectmix.com
-	Host: .objectmix.com
-	Name: _agads
-	Value: ID=9cd33476f2c9ad11:T=1361492099:S=ALNI_MaEx-Nl-AeR5nAgJq8o_Hz44yDfow
-	Path: /
-	Expiry: 2015-02-22 01:14:59
-	Last acess: 2013-03-04 14:44:13
-	Creation Time: 2013-03-04 14:44:13
-	Secure: 0
-	HttpOnly: 0
+Last Access: 2012-01-22 15:29:11
+Title: XXX Entertainment: The Official Site of the Porn Star - XXX - Node: Search
+URL: http://www.XXX.com/guests/NSpage.php?node=Search&Performer=Abella%20Danger%20and+false--&offset=10&p=2+and+false--
 
+Last Access: 2012-01-20 19:46:31
+Title: XXX - News Details - Arbeiterwohlfahrt Bezirksverband XXX e.V.
+URL: http://www.XXX.de/main/index.php?webcode=news_details&news_id=124+and+false--
+Frequency: 1
 
-	Domain: objectmix.com
-	Host: .objectmix.com
-	Name: Xagads
-	Value: 0
-	Path: /
-	Expiry: 2014-02-22 01:15:01
-	Last acess: 2013-03-04 14:44:55
-	Creation Time: 2013-03-04 14:44:55
-	Secure: 0
-	HttpOnly: 0
 ```
 
-**Usando caracteres de escape (Dos formas, mismo resultado)**.
+**Usando la sintaxis del LIKE de MySQL para filtrar URLs del historial: "\", "%" y "_")**.
 ```bash
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name "\_ag%"
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name \\_ag%
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --History  -url "%cater_ell_donna%\/guests\/co%"
 
-	Domain: objectmix.com
-	Host: .objectmix.com
-	Name: _agads
-	Value: ID=9cd33476f2c9ad11:T=1361492099:S=ALNI_MaEx-Nl-AeR5nAgJq8o_Hz44yDfow
-	Path: /
-	Expiry: 2015-02-22 01:14:59
-	Last acess: 2013-03-04 14:44:13
-	Creation Time: 2013-03-04 14:44:13
-	Secure: 0
-	HttpOnly: 0
+Last Access: 2013-05-12 14:27:50
+Title: contentThumb.jpg (Imagen JPEG, 1280 × 720 píxeles)
+URL: http://www.caterbelladonna.com/guests/content2/contentThumb.jpg
+Frequency: 1
 ```
 
 ## Auditar navegación en tiempo real filtrando contenidos de Yahoo, hotmail y Gmail:
