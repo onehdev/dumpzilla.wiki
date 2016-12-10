@@ -5,6 +5,7 @@
 1. Sintaxis.
 1. Opciones.
 1. Ejemplos de uso.
+1. Volcar información en ElasticSearch para usar Kibana.
 
 ## Introducción
 
@@ -379,6 +380,67 @@ $ dumpzilla .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:"
 	--
 	APP: chrome://exif/content/exif.xul#history-loc-1
 	URL/PATH: C:\DocumentsandSettings\AllUsers\Documents\Porn\Sandra_2011\ricorico.jpg"
+```
+# Volcar información de Firefox en ElasticSearch con dumpzilla.
+``` bash
+# 1 .- Se genera el reporte de dumpzilla en formato JSON. Este comando crea un fichero JSON por sección (cookies, historial, passwords,..) con el formato /tmp/XXX.fecha/sección.json (/tmp/8wkejxi8.default.20161210025344/)
+
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --Export /tmp/
+
+# 2.- Descargar el directorio "dumpzilla_templates" del repositorio con los templates para los índices e instalarlos en ElasticSearch. De esta manera se instalarían todos los templates.
+
+curl -XPUT localhost:9200/_template/addinfo -d @addinfo.json 
+curl -XPUT localhost:9200/_template/addons -d @addons.json
+curl -XPUT localhost:9200/_template/bookmarks -d @bookmarks.json
+curl -XPUT localhost:9200/_template/cert_override -d @cert_override.json
+curl -XPUT localhost:9200/_template/cookies -d @cookies.json
+curl -XPUT localhost:9200/_template/downloads_dir -d @downloads_dir.json
+curl -XPUT localhost:9200/_template/downloads_history -d @downloads_history.json
+curl -XPUT localhost:9200/_template/exceptions -d @exceptions.json
+curl -XPUT localhost:9200/_template/extensions -d @extensions.json
+curl -XPUT localhost:9200/_template/forms -d @forms.json
+curl -XPUT localhost:9200/_template/history -d @history.json
+curl -XPUT localhost:9200/_template/offlinecache -d @offlinecache.json
+curl -XPUT localhost:9200/_template/passwords -d @passwords.json
+curl -XPUT localhost:9200/_template/permissions -d @permissions.json
+curl -XPUT localhost:9200/_template/session -d @session.json
+curl -XPUT localhost:9200/_template/thumbnails -d @thumbnails.json
+```
+Ahora se deben adaptar los ficheros JSON de dumpzilla al formato de ElasticSearch. Para ello se puede utilizar este sencillo script. Requiere como dependencia el comando "jq".
+```bash
+#!/bin/bash
+
+json_dir=$1*json
+for f in $json_dir
+do
+json_file=$(basename $f .json)
+
+	sed -ie 's/{\".*\": \[//' $f
+	sed -ie 's/\]}$//' $f
+	sed -ie 's/},/}/g' $f
+	cat $f | jq -c '{ "index" : { "_index" : "dumpzilla_'$json_file'", "_type" : "type1" }}, .' > $f'_elasticsearch'
+	echo "curl -XPOST localhost:9200/_bulk --data-binary @"$f"_elasticsearch" | grep -v sha256
+	rm -f $f $f'e'
+done
+```
+
+```bash
+bash json2elastic.sh /tmp/8wkejxi8.default.20161210025344/
+# El script transforma los ficheros json y facilitará en pantalla los comandos para realizar el "bulk" de los indices a ElasticSearch. 
+
+# Nombres de los ìndices (dumpzilla_XX): dumpzilla_passwords, dumpzilla_cookies, dumpzilla_downloads_history, ....
+
+# Si simplemente interesa tener los indices con campos de fechas, estos serían los índices a seleccionar.
+
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/bookmarks.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/cookies.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/downloads_dir.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/downloads_history.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/extensions.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/forms.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/history.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/preferences.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/session.json_elasticsearch
 ```
 
 # CopyLeft
