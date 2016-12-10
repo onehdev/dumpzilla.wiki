@@ -266,9 +266,9 @@ DOM data: "4a1235a1-335b-48d9-ad43-cdf7bb8146bd"
 
 ```
 
-## Uso de expresiones regulares
+## Uso de expresiones regulares para buscar contenido
 
-**Usar expresiones regulares para detectar inyecciones sql**:
+**Usar expresiones regulares para detectar inyecciones sql**.
 ```bash
 dumpzilla 8wkejxi8.default --RegExp --History  -url  "(union.*select|\;.SELECT|\;.DECLARE|FROM*DUAL|and.true|and.false|/\*/\*|select.char|\).or.\(|@@|AND.ISNULL|WAITFOR.DELAY|\'.\|\|.\'|load_file|INTO_OUTFILE|INTO_DUMPFILE|\.\./\.\./)"
 
@@ -295,9 +295,10 @@ Frequency: 1
 
 ## Auditar navegación en tiempo real filtrando contenidos de Yahoo, hotmail y Gmail:
 
-Recordemos que la opción "-text" de "--Watch" puede usar las wildcards del comando grep. Este comadno mostrará toda ventana / pestaña que contenga dichas cadenas de texto.
+Recordemos que la opción "-text" de "--Watch" puede usar las wildcards del comando egrep. Este comadno mostrará toda ventana / pestaña que contenga dichas cadenas de texto.
+
 ```bash
-$ python3.2 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Watch -text  "yahoo\|live\|gmail"
+$ dumpzilla yle8qt6e.default --Watch -text  "yahoo\|live\|gmail"
 
 	Title: Redactar - luser1985@gmail.com - Gmail
 	URL: https://mail.google.com/mail/?shva=1#drafts/13d4aa3d5e74265e
@@ -317,162 +318,53 @@ $ python3.2 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Watch -text  "yahoo
 	Form: {'Question': {'selectedIndex': 0, 'value': '0'}, 'DisplayPhoneNumber': '650457892', 'EmailAddress': 'recuperacion@hotmail.com', 'DisplayPhoneCountryISO': {'selectedIndex': 60, 'value': 'ES'}}
 ```
 
-## Combinando múltiples opciones:
+## Obtener passwords.
+
+Dumpzilla puede decodificar las passwords no cifradas mediante una "master password".
 ```bash
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies  -access "16:32:18" --Permissions -host addons.cdn.mozilla.net --History -date "14:27:32"
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --Passwords
 
-	Execution time: 2013-03-05 18:55:23.691384
-	Mozilla Profile: .mozilla/firefox/yle8qt6e.default
+====================================================================================================
+Decode Passwords     [SHA256 hash: fece23c455925a79b94ff79e4a309d62ea7706525979468dc9b6137b109cd60c]
+====================================================================================================
 
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Cookies              [SHA256 hash: d05199c0ff5db35bedb47e536076d0aeda10899c0ff5db35bedb47e536076940]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Web: https://www.slideshare.net
+Username: ihmeXXXu
+Password: Uhj6Fv
 
-	Domain: filldisk.com
-	Host: .filldisk.com
-	Name: __utmz
-	Value: 30275752.1362488826.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)
-	Path: /
-	Expiry: 2013-09-04 05:32:18
-	Last acess: 2013-03-05 16:32:18
-	Creation Time: 2013-03-05 14:07:05
-	Secure: 0
-	HttpOnly: 0
+Web: https://holzdesign.de:1848
+Username: admin
+Password: 12345678
 
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	DOM Storage          [SHA256 hash: d99c0ff5db35bedb47e53607628004d7a11e361a45c660dd507d2aed2b10061b]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+====================================================================================================
+Passwords            [SHA256 hash: fece23c455925a79b94ff79e4a309d62ea7706525979468dc9b6137b109cd60c]
+====================================================================================================
 
-	Domain: secure.shared.live.com
-	Domain: 2.filldisk.com
-	Domain: 1.filldisk.com
-	Domain: secure.shared.live.com
-	
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Permissions          [SHA256 hash: 1448abfa05363d0b68bcaeb75bb1bbf2bf873199c0ff5db35bedb47e5360769c]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	
-	Host: addons.cdn.mozilla.net
-	Type: sts/subd
-	Permission: 2
-	ExpiteType: 0
-	ExpiteTime: 1970-01-01 01:00:00
-	
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Preferences          [SHA256 hash: 99c0ff5db35bedb47e536076e371076d8be30ae13751ddd3e42e793cda78a4fd]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Web: https://www.slideshare.net
+User field: user_login
+Password field: user_password
+User login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECGi0vhSdn9AzBBCLEYTjkzTxzdXGN2K72AG+
+Password login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECJDMY3QwzW0MBBBqphK8Cha19aAwka4u4DQK
+Created: 2016-05-26 19:27:59
+Last used: 2016-05-26 19:27:59
+Change: 2016-05-26 19:27:59
+Frequency: 1
 
-	Browser cache disk capacity: 228352
-	
-	Download directory: /home/jasmin/Descargas
-	Last Download directory: /home/jasmin/Escritorio
-	
-	Browser Version: 19.0
-	
-	URL proxy autoconfig: http://caca.com/
-	
-	FTP backup proxy: 127.0.0.1
-	FTP backup proxy port: 4001
-	Socks backup proxy: 127.0.0.1
-	Socks backup proxy port: 4001
-	SSL backup proxy: 127.0.0.1
-	SSL backup proxy port: 4001
-	FTP proxy: 127.0.0.1
-	FTP proxy port: 4001
-	Http proxy: 127.0.0.1
-	Http proxy port: 4001
-	Share proxy settings: true
-	Socks proxy: 127.0.0.1
-	Socks proxy port: 4001
-	SSL proxy port: 4001
-	Type Proxy: 1 (0: No proxy | 4: Auto detect settings | 1: Manual configuration | 2: URL autoconfig)
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	History              [SHA256 hash: f9cabf311389c5b79810a2ac99c0ff5db35bedb47e5360767369bc797307a80e]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Last visit: 2013-03-05 14:27:32
-	Title: لوحة المفاتيح SwiftKey X للأندرويد وتدعم العربية
-	URL: http://www.vip4soft.com/%D9%84%D9%88%D8%AD%D8%A9-%D8%A7%D9%84%D9%85%D9%81%D8%A7%D8%AA%D9%8A%D8%AD-swiftkey-x-%D9%84%D9%84%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF-%D9%88%D8%AA%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D8%B9%D8%B1.html
-	Frequency: 1
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Total information
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Total Cookies: 3
-	Total DOM Data: 14
-	WARNING: For show the DOM storage data , use the option -showdom
-	Total Permissions: 2
-	Total urls in History: 1
+Web: https://holzdesign.de:1848
+User field: j_username
+Password field: j_password
+User login (crypted): MDIEEPgAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECJOXTuLu7sA+BAjsVj1mz8mrxw==
+Password login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECCIqE+xHexn6BBCCac48NRz9ojBd6IIIqREu
+Created: 2016-08-20 13:15:52
+Last used: 2016-08-20 13:15:52
+Change: 2016-08-20 13:15:52
+Frequency: 1
 ```
-
-
-## Obtener los Passwords (NO python3.x):
-
-
-Mostrar las webs configuradas para no guardar credenciales, las credenciales codificadas y las mismas decodificadas (Ejecutando dumpzilla bajo la rama 2.x).
-
-```bash
-$ python2.7 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Passwords
-
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Exceptions/Passwords [SHA256 hash: 15ba116a979ba41cce582b2d99c0ff5db35bedb47e53607678c2fa5fb24a570c]
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Exception Web: https://www.facebook.com
-	Exception Web: http://www.gmx.net
-	Exception Web: https://login.yahoo.com
-	Exception Web: https://accounts.google.com
-
-	Web: http://www.shodanhq.com
-	User field: username
-	Password field: password
-	User login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECE5kYU15qEEzBBA0nPH2m3bNM3wVEziqY02u
-	Password login (crypted): MEoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECE+XsaqLhIfIBCBoHtRGHjQ/Vq3FbPZgq2sGDL/YT9P5PHiUZ0QW6vktew==
-	Encripton type: 1
-	Created: 2013-03-05 13:19:22
-	Last used: 2013-03-05 13:19:22
-	Change: 2013-03-05 13:19:22
-	Frequency: 21
-
-	Web: https://www.facebook.com
-	User field: email
-	Password field: pass
-	User login (crypted): MEoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECIkQJPfZJbL/BCB/lc86x0KEyhw8NBwR/dhJGdXuV0QDCcLqaFg/rVayBw==
-	Password login (crypted): MDIEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECNHMNFUnu2I+BAiA6BBtclMuFQ==
-	Encripton type: 1
-	Created: 2013-03-05 13:21:07
-	Last used: 2013-03-05 13:21:07
-	Change: 2013-03-05 13:21:07
-	Frequency: 9
-
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Decode Passwords
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Web: http://www.shodanhq.com:
-	Username: Bladimir
-	Passsword: Вакансиидерьмо
-
-
-	Web: https://www.facebook.com:
-	Username: justinbieber@hotmail.com
-	Passsword: 12345
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Total information
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Total passwords: 2
-	Total passwords decode: 2
-```
-
 # Dumpzilla con tubería a grep.
 
 Muestra las extensiones instaladas y las rutas en C:\ (Windows) utilizadas por ellas.
 ```bash
-$ python3.2 dumpzilla.py .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:" 
+$ dumpzilla .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:" 
 
 	Type: theme
 	Descriptor: C:\Program Files\Mozilla Firefox\extensions\{972ce4c6-7e08-4474-a285-3208198ce6fd}
