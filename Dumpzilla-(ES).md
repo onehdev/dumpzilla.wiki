@@ -381,7 +381,7 @@ $ dumpzilla .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:"
 	APP: chrome://exif/content/exif.xul#history-loc-1
 	URL/PATH: C:\DocumentsandSettings\AllUsers\Documents\Porn\Sandra_2011\ricorico.jpg"
 ```
-# Volcar información de Firefox en ElasticSearch con dumpzilla.
+# Visualizar la información con Kibana.
 ``` bash
 # 1 .- Se genera el reporte de dumpzilla en formato JSON. Este comando crea un fichero JSON por sección (cookies, historial, passwords,..) con el formato /tmp/XXX.fecha/sección.json (/tmp/8wkejxi8.default.20161210025344/)
 
@@ -442,6 +442,8 @@ curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.2016121002
 curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/preferences.json_elasticsearch
 curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/session.json_elasticsearch
 ```
+
+Ahora ya se podrían utilizar en Kibana los indices para realizar búsquedas, estadísticas, correlacionar datos, etc. Muy útil a la hora tratar con muchos perfiles simultáneamente o incluso comparar logs de servidores web con la información que muestre el perfil analizado.
 
 # CopyLeft
 ```
