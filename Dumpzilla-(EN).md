@@ -212,100 +212,87 @@ Locate the profile browser directory which will for audit:
    -text <string>   Filter text.
 ```
 
-# Examples of use
+# 7. Dumpzilla command examples.
 
 ## Cookies with Wildcards and data range:
 
-These commands have the same output:
+```bash
+dumpzilla 8wkejxi8.default/ --Cookies -httponly 0 -name ST-1%  -create 2016%
+
+Domain: youtube.com
+Host: .youtube.com
+Name: ST-1sga82r
+Value: csn=Pqo9WIHqHoTPiAbs1YCwDQ&itct=CEcQ3DAYASITCIH4hrnNzt0CFYQnwgod7CoA1ik0JFIQcmFwIHJlY3BtaWxhdGlvbg
+Path: /
+Expiry: 2019-11-29 19:43:40
+Last Access: 2016-11-29 19:43:35
+Creation Time: 2016-11-29 19:43:35
+Secure: No
+HttpOnly: No
 ```
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 02:35 -name GAPS
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 02:35:1% -name _AP%
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -create 2013-0_-04 %:35:1% -name %A__ -hostcookie www.google.com
+Este comando visualiza los dominios y sus datos DOM junto con las Cookies accedidas entre dos fechas dadas.
+```bash
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --Cookies -domain google%  -last_range "2016-03-04 01:28:09" "2016-11-04 01:28:51" -secure 0 -httponly 0 -showdom | less
 
+Domain: googleusercontent.com
+Host: webcache.googleusercontent.com
+Name: spu_box_1453
+Value: true
+Path: /
+Expiry: 2016-11-29 23:57:01
+Last Access: 2016-10-30 23:57:01
+Creation Time: 2016-10-30 23:57:01
+Secure: No
+HttpOnly: No
 
-	Domain: google.com
-	Host: www.google.com
-	Name: GAPS
-	Value: 1:IvFZXoV-6ihRuP658dfr7FjLQcnrhw:0X5FWx6hkt0Fp77C
-	Path: /accounts
-	Expiry: 2015-03-04 02:35:14
-	Last acess: 2013-03-04 02:35:14
-	Creation Time: 2013-03-04 02:35:14
-	Secure: 0
-	HttpOnly: 1
-```
+====================================================================================================
+DOM Storage          [SHA256 hash: 9a5c525784821eaa9ccf694aff0e2f159cbdef2078e67f0d07550dbb9c83c63c]
+====================================================================================================
 
-This command print domains and their DOM data with accessed cookies between two given dates.
-```
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -domain google%  -range_last "2013-03-04 01:28:09" "2013-03-04 01:28:51" -secure 0 -httponly 0 -showdom
+Domain: accounts.firefox.com
+DOM data: 1
 
-	Domain: google.de
-	Host: .google.de
-	Name: PREF
-	Value: ID=e59d6b724e975713:U=ed7938110e81ef61:FF=0:LD=en:TM=1361492092:LM=1361492092:S=XE3J6pRySWKjnNuT
-	Path: /
-	Expiry: 2015-02-22 01:14:52
-	Last acess: 2013-03-04 01:28:11
-	Creation Time: 2013-02-22 01:14:52
-	Secure: 0
-	HttpOnly: 0
+Domain: self-repair.mozilla.org
+DOM data: {"flows":{},"lastRun":0}
 
-	Domain: secure.shared.live.com
-	DOM data: 1361915953829
-```
+Domain: accounts.firefox.com
+DOM data: "4a1235a1-335b-48d9-ad43-cdf7bb8146bd"
 
-## Use of escape characters to filter:
-
-**Not using escape characters**:
-```
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name "_ag%"
-
-	Domain: objectmix.com
-	Host: .objectmix.com
-	Name: _agads
-	Value: ID=9cd33476f2c9ad11:T=1361492099:S=ALNI_MaEx-Nl-AeR5nAgJq8o_Hz44yDfow
-	Path: /
-	Expiry: 2015-02-22 01:14:59
-	Last acess: 2013-03-04 14:44:13
-	Creation Time: 2013-03-04 14:44:13
-	Secure: 0
-	HttpOnly: 0
-
-
-	Domain: objectmix.com
-	Host: .objectmix.com
-	Name: Xagads
-	Value: 0
-	Path: /
-	Expiry: 2014-02-22 01:15:01
-	Last acess: 2013-03-04 14:44:55
-	Creation Time: 2013-03-04 14:44:55
-	Secure: 0
-	HttpOnly: 0
 ```
 
-**Using escape characters** (two ways, same output).
-```
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name "\_ag%"
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies -name \\_ag%
+## Use of regular expresions (regex)
 
-	Domain: objectmix.com
-	Host: .objectmix.com
-	Name: _agads
-	Value: ID=9cd33476f2c9ad11:T=1361492099:S=ALNI_MaEx-Nl-AeR5nAgJq8o_Hz44yDfow
-	Path: /
-	Expiry: 2015-02-22 01:14:59
-	Last acess: 2013-03-04 14:44:13
-	Creation Time: 2013-03-04 14:44:13
-	Secure: 0
-	HttpOnly: 0
+**Use regular expressions to detect SQL Code injection**.
+```bash
+dumpzilla 8wkejxi8.default --RegExp --History  -url  "(union.*select|\;.SELECT|\;.DECLARE|FROM*DUAL|and.true|and.false|/\*/\*|select.char|\).or.\(|@@|AND.ISNULL|WAITFOR.DELAY|\'.\|\|.\'|load_file|INTO_OUTFILE|INTO_DUMPFILE|\.\./\.\./)"
+
+Last Access: 2012-01-22 15:29:11
+Title: XXX Entertainment: The Official Site of the Porn Star - XXX - Node: Search
+URL: http://www.XXX.com/guests/NSpage.php?node=Search&Performer=Abella%20Danger%20and+false--&offset=10&p=2+and+false--
+
+Last Access: 2012-01-20 19:46:31
+Title: XXX - News Details - Arbeiterwohlfahrt Bezirksverband XXX e.V.
+URL: http://www.XXX.de/main/index.php?webcode=news_details&news_id=124+and+false--
+Frequency: 1
+
+```
+
+**Use LIKE MySQL syntax to filter URLs in browser history: "\", "%" y "_")**.
+```bash
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --History  -url "%cater_ell_donna%\/guests\/co%"
+
+Last Access: 2013-05-12 14:27:50
+Title: contentThumb.jpg (Imagen JPEG, 1280 × 720 píxeles)
+URL: http://www.caterbelladonna.com/guests/content2/contentThumb.jpg
+Frequency: 1
 ```
 
 ## Audit real time surfing filtering Yahoo, hotmail and Gmail content:
 
 Remember that "-text" option of "--Watch" can use grep wildcards. This command prints all the windows / tabs that contain "-text".
-```
-$ python3.2 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Watch -text  "yahoo\|live\|gmail"
+
+```bash
+$ dumpzilla yle8qt6e.default --Watch -text  "yahoo\|live\|gmail"
 
 	Title: Redactar - luser1985@gmail.com - Gmail
 	URL: https://mail.google.com/mail/?shva=1#drafts/13d4aa3d5e74265e
@@ -320,166 +307,56 @@ $ python3.2 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Watch -text  "yahoo
 	Form: {'s1p': 'Big Butt'}
 
 
-	Title: A password is not enough
+	Title: Una contraseña no es suficiente
 	URL: https://account.live.com/Proofs/Manage?ru=https://login.live.com/login.srf%3flc%3d3082%26sf%3d1%26id%36%26cbcxt%3dmai%2mspp_shared%3d1%26seclog%3d0%26wa%3dwsignin1.0%26wp%6ru%3dhttp://mail.live.com/default.aspx&mkt=ES-ES&uiflavor=web&id=6455&lqsp=ntprob%3d-1&mpcxt=AFP&oru=http://mail.live.com/default.aspx&lmif=100
-	Form: {'Question': {'selectedIndex': 0, 'value': '0'}, 'DisplayPhoneNumber': '650457892', 'EmailAddress': 'recovery@hotmail.com', 'DisplayPhoneCountryISO': {'selectedIndex': 60, 'value': 'ES'}}
+	Form: {'Question': {'selectedIndex': 0, 'value': '0'}, 'DisplayPhoneNumber': '650457892', 'EmailAddress': 'recuperacion@hotmail.com', 'DisplayPhoneCountryISO': {'selectedIndex': 60, 'value': 'ES'}}
 ```
 
-## Combining mutiple options:
+# Show the passwords stored by Mozilla browsers (No master password).
 
+```bash
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --Passwords
+
+====================================================================================================
+Decode Passwords     [SHA256 hash: fece23c455925a79b94ff79e4a309d62ea7706525979468dc9b6137b109cd60c]
+====================================================================================================
+
+Web: https://www.slideshare.net
+Username: ihmeXXXu
+Password: Uhj6Fv
+
+Web: https://holzdesign.de:1848
+Username: admin
+Password: 12345678
+
+====================================================================================================
+Passwords            [SHA256 hash: fece23c455925a79b94ff79e4a309d62ea7706525979468dc9b6137b109cd60c]
+====================================================================================================
+
+Web: https://www.slideshare.net
+User field: user_login
+Password field: user_password
+User login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECGi0vhSdn9AzBBCLEYTjkzTxzdXGN2K72AG+
+Password login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECJDMY3QwzW0MBBBqphK8Cha19aAwka4u4DQK
+Created: 2016-05-26 19:27:59
+Last used: 2016-05-26 19:27:59
+Change: 2016-05-26 19:27:59
+Frequency: 1
+
+Web: https://holzdesign.de:1848
+User field: j_username
+Password field: j_password
+User login (crypted): MDIEEPgAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECJOXTuLu7sA+BAjsVj1mz8mrxw==
+Password login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECCIqE+xHexn6BBCCac48NRz9ojBd6IIIqREu
+Created: 2016-08-20 13:15:52
+Last used: 2016-08-20 13:15:52
+Change: 2016-08-20 13:15:52
+Frequency: 1
 ```
-$ python3.2 dumpzilla.py .yle8qt6e.default --Cookies  -access "16:32:18" --Permissions -host addons.cdn.mozilla.net --History -date "14:27:32"
-
-	Execution time: 2013-03-05 18:55:23.691384
-	Mozilla Profile: .mozilla/firefox/yle8qt6e.default
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Cookies              [SHA256 hash: d05199c0ff5db35bedb47e536076d0aeda108940edb47e536076d0aeda108940]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Domain: filldisk.com
-	Host: .filldisk.com
-	Name: __utmz
-	Value: 30275752.1362488826.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)
-	Path: /
-	Expiry: 2013-09-04 05:32:18
-	Last acess: 2013-03-05 16:32:18
-	Creation Time: 2013-03-05 14:07:05
-	Secure: 0
-	HttpOnly: 0
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	DOM Storage          [SHA256 hash: d2edb47e536076d0aeda1089408004d7a11e361a45c660dd507d2aed2b10061b]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Domain: secure.shared.live.com
-	Domain: 2.filldisk.com
-	Domain: 1.filldisk.com
-	Domain: secure.shared.live.com
-	
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Permissions          [SHA256 hash: 1448abfa05363d0b68bcaeb75bb1bbf2bf873edb47e536076d0aeda10894019c]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	
-	Host: addons.cdn.mozilla.net
-	Type: sts/subd
-	Permission: 2
-	ExpiteType: 0
-	ExpiteTime: 1970-01-01 01:00:00
-	
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Preferences          [SHA256 hash: eedb47e536076d0aeda108940371076d8be30ae13751ddd3e42e793cda78a4fd]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Browser cache disk capacity: 228352
-	
-	Download directory: /home/jasmin/Descargas
-	Last Download directory: /home/jasmin/Escritorio
-	
-	Browser Version: 19.0
-	
-	URL proxy autoconfig: http://caca.com/
-	
-	FTP backup proxy: 127.0.0.1
-	FTP backup proxy port: 4001
-	Socks backup proxy: 127.0.0.1
-	Socks backup proxy port: 4001
-	SSL backup proxy: 127.0.0.1
-	SSL backup proxy port: 4001
-	FTP proxy: 127.0.0.1
-	FTP proxy port: 4001
-	Http proxy: 127.0.0.1
-	Http proxy port: 4001
-	Share proxy settings: true
-	Socks proxy: 127.0.0.1
-	Socks proxy port: 4001
-	SSL proxy port: 4001
-	Type Proxy: 1 (0: No proxy | 4: Auto detect settings | 1: Manual configuration | 2: URL autoconfig)
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	History              [SHA256 hash: edb47e536076d0aeda108940f9cabf311389c5b79810a2ac7369bc797307a80e]
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Last visit: 2013-03-05 14:27:32
-	Title: لوحة المفاتيح SwiftKey X للأندرويد وتدعم العربية
-	URL: http://www.vip4soft.com/%D9%84%D9%88%D8%AD%D8%A9-%D8%A7%D9%84%D9%85%D9%81%D8%A7%D8%AA%D9%8A%D8%AD-swiftkey-x-%D9%84%D9%84%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF-%D9%88%D8%AA%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D8%B9%D8%B1.html
-	Frequency: 1
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Total information
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Total Cookies: 3
-	Total DOM Data: 14
-	WARNING: For show the DOM storage data , use the option -showdom
-	Total Permissions: 2
-	Total urls in History: 1
-```
-
-## Get the Passwords
-
-```
-Show configured webs in order to not save credentials, encoded credentials and their decoded. (Only executing dumpzilla under 2.x brach)
-
-$ python2.7 dumpzilla.py .mozilla/firefox/yle8qt6e.default --Passwords
-
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Exceptions/Passwords [SHA256 hash: 15ba116a979ba4edb47e536076d0aeda1089401cce582b2d78c2fa5fb24a570c]
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Exception Web: https://www.facebook.com
-	Exception Web: http://www.gmx.net
-	Exception Web: https://login.yahoo.com
-	Exception Web: https://accounts.google.com
-
-	Web: http://www.shodanhq.com
-	User field: username
-	Password field: password
-	User login (crypted): MDoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECE5kYU15qEEzBBA0nPH2m3bNM3wVEziqY02u
-	Password login (crypted): MEoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECE+XsaqLhIfIBCBoHtRGHjQ/Vq3FbPZgq2sGDL/YT9P5PHiUZ0QW6vktew==
-	Encripton type: 1
-	Created: 2013-03-05 13:19:22
-	Last used: 2013-03-05 13:19:22
-	Change: 2013-03-05 13:19:22
-	Frequency: 21
-
-	Web: https://www.facebook.com
-	User field: email
-	Password field: pass
-	User login (crypted): MEoEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECIkQJPfZJbL/BCB/lc86x0KEyhw8NBwR/dhJGdXuV0QDCcLqaFg/rVayBw==
-	Password login (crypted): MDIEEPgAAAAAAAAAAAAAAAAAAAEwFAYIKoZIhvcNAwcECNHMNFUnu2I+BAiA6BBtclMuFQ==
-	Encripton type: 1
-	Created: 2013-03-05 13:21:07
-	Last used: 2013-03-05 13:21:07
-	Change: 2013-03-05 13:21:07
-	Frequency: 9
-
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Decode Passwords
-	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Web: http://www.shodanhq.com:
-	Username: Bladimir
-	Passsword: Вакансиидерьмо
-
-
-	Web: https://www.facebook.com:
-	Username: justinbieber@hotmail.com
-	Passsword: 12345
-
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-	Total information
-	++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-	Total passwords: 2
-	Total passwords decode: 2
-```
-
-## Dumpzilla with grep pipe
-
-Show installed extensions and paths in C:\ (Windows) used by their. 
-```
-$ python3.2 dumpzilla.py .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:" 
+## Dumpzilla with grep pipe.
+Show installed extensions and paths in C:\ (Windows) used by them. 
+```bash
+$ dumpzilla .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:" 
 
 	Type: theme
 	Descriptor: C:\Program Files\Mozilla Firefox\extensions\{972ce4c6-7e08-4474-a285-3208198ce6fd}
@@ -495,6 +372,73 @@ $ python3.2 dumpzilla.py .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:"
 	APP: chrome://exif/content/exif.xul#history-loc-1
 	URL/PATH: C:\DocumentsandSettings\AllUsers\Documents\Porn\Sandra_2011\ricorico.jpg"
 ```
+# 8. Display information with Kibana easily.
+
+We simply need to get the output in JSON format, install in ElasticSearch the "templates" provided in the repository and adapt the JSON dumpzilla files to be able to insert them into ElasticSearch.
+
+``` bash
+# 1 .- JSON output (/tmp/8wkejxi8.default.XXX/).
+
+dumpzilla .mozilla/firefox/8wkejxi8.default/ --Export /tmp/
+
+# 2.- Download and install "dumpzilla_templates" from Git repository.
+
+curl -XPUT localhost:9200/_template/addinfo -d @addinfo.json 
+curl -XPUT localhost:9200/_template/addons -d @addons.json
+curl -XPUT localhost:9200/_template/bookmarks -d @bookmarks.json
+curl -XPUT localhost:9200/_template/cert_override -d @cert_override.json
+curl -XPUT localhost:9200/_template/cookies -d @cookies.json
+curl -XPUT localhost:9200/_template/downloads_dir -d @downloads_dir.json
+curl -XPUT localhost:9200/_template/downloads_history -d @downloads_history.json
+curl -XPUT localhost:9200/_template/exceptions -d @exceptions.json
+curl -XPUT localhost:9200/_template/extensions -d @extensions.json
+curl -XPUT localhost:9200/_template/forms -d @forms.json
+curl -XPUT localhost:9200/_template/history -d @history.json
+curl -XPUT localhost:9200/_template/offlinecache -d @offlinecache.json
+curl -XPUT localhost:9200/_template/passwords -d @passwords.json
+curl -XPUT localhost:9200/_template/permissions -d @permissions.json
+curl -XPUT localhost:9200/_template/session -d @session.json
+curl -XPUT localhost:9200/_template/thumbnails -d @thumbnails.json
+```
+
+This script is supported by "jq" (command-line JSON processor) to modify the json files obtained with dumpzilla.
+```bash
+#!/bin/bash
+
+json_dir=$1*json
+for f in $json_dir
+do
+json_file=$(basename $f .json)
+
+	sed -ie 's/{\".*\": \[//' $f
+	sed -ie 's/\]}$//' $f
+	sed -ie 's/},/}/g' $f
+	cat $f | jq -c '{ "index" : { "_index" : "dumpzilla_'$json_file'", "_type" : "type1" }}, .' > $f'_elasticsearch'
+	echo "curl -XPOST localhost:9200/_bulk --data-binary @"$f"_elasticsearch" | grep -v sha256
+	rm -f $f $f'e'
+done
+```
+
+```bash
+bash json2elastic.sh /tmp/8wkejxi8.default.20161210025344/
+# The script transforms the json files and provides on the screen the commands to perform the bulk of indexes to ElasticSearch
+
+# Index names (dumpzilla_XX): dumpzilla_passwords, dumpzilla_cookies, dumpzilla_downloads_history, ....
+
+# If you simply want to have the indexes with date fields, these would be the indexes to select.
+
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/bookmarks.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/cookies.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/downloads_dir.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/downloads_history.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/extensions.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/forms.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/history.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/preferences.json_elasticsearch
+curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/session.json_elasticsearch
+```
+
+Now you could use in Kibana the indices to perform searches, statistics, correlate data, etc.
 
 # CopyLeft
 ```
