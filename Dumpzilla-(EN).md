@@ -1,12 +1,15 @@
 # Dumpzilla Manual
 
-* Introduction.
-* Dependencies installation and Microsoft Windows use tips.
-* Sintax.
-* Options.
-* Examples of use.
+1. Introduction.
+1. Requirements.
+1. Install dumpzilla in Windows.
+1. Install dumpzilla in GNU / Linux.
+1. Sintax.
+1. Options.
+1. Examples of use.
+1. Integrate dumpzilla output into ElasticSearch / Kibana.
 
-# Introduction
+# 1 Introduction
 
 Dumpzilla application is developed in Python 3.x and has as purpose extract all forensic interesting information of Firefox, Iceweasel and Seamonkey browsers to be analyzed. Due to its Python 3.x developement, might not work properly in old Python versions, mainly with certain characters. Works under Unix and Windows 32/64 bits systems. Works in command line interface, so information dumps could be redirected by pipes with tools such as grep, awk, cut, sed... Native python regular expressions can also be used. Dumpzilla allows to visualize following sections, search customization and extract certain content.
 
@@ -33,12 +36,12 @@ To use a cache data extraction application (for example MozCache) is recommend t
 
 MozCache: http://mozcache.sourceforge.net/
 
-### Requirements:
+# 2 Requirements:
 
 * Python 3.x.
 * Python Magic Module: https://github.com/ahupp/python-magic (Optional).
 
-# Install dumpzilla in Windows.
+# 3 Install dumpzilla in Windows.
 
 ## Install Magic Module in Windows (optional).
 
@@ -79,7 +82,7 @@ mv dumpzilla /usr/share/bash-completion/completions/
 . /usr/share/bash-completion/completions/dumpzilla
 ```
 
-### Install dumpzilla in Debian, Ubuntu, LinuxMint, etc
+# 4 Install dumpzilla in Debian, Ubuntu, LinuxMint, etc
 
 ```{r, engine='bash'}
 ########## Option 1.
@@ -115,7 +118,7 @@ yaourt dumpzilla
 yaourt -P ./dumpzilla_arch -i
 ```
 
-# Sintax
+# 5 Sintax.
 
 ## Dumpzilla command line.
 
@@ -127,7 +130,7 @@ Locate the profile browser directory which will for audit:
 
 **Sintax**: `python dumpzilla.py browser_profile_directory [Options]`
 
-## Options:
+# 6 Options.
 ```
  --Addons   Show browser used Addons / Extensions and paths / URLs.
 
