@@ -58,14 +58,12 @@ In Windows command line:
 ```bash
 set PYTHONIOENCODING=UTF-8
 ```
-
 Read: http://wiki.python.org/moin/PrintFails#Windows
 
 Ok, but I still see strange characters in the console !!
 
 * **Solution 1**: Redirect output to a file (>)
 * **Solution 2**: Unix is Sexy
-# Instalar dumpzilla en GNU/Linux.
 
 ### Execute / Install dumpzilla manually.
 ```{r, engine='bash'}
