@@ -1,15 +1,17 @@
-# Manual de Dumpzilla
+# Manual de Dumpzilla.
 
 1. Introducción.
-1. Instalar dependencias y consejos para su uso en sistemas Microsoft Windows.
+1. Instalar dependencias.
+1. Instalar dumpzilla en Windows.
+1. Instalar dumpzilla en GNU/Linux.
 1. Sintaxis.
 1. Opciones.
 1. Ejemplos de uso.
 1. Volcar información en ElasticSearch para usar Kibana.
 
-## Introducción
+# 1. Introducción.
 
-La aplicación dumpzilla está desarrollada en Python 3.x y tiene como finalidad extraer toda la información de interés forense de los navegadores Firefox, Iceweasel y Seamonkey para su posterior análisis. Al haberse desarrollado de forma compatible con la rama 3.x de Python, puede no funcionar correctamente en versiones antiguas de Python, sobre todo al encontrarse con determinados caracteres. Corre bajo sistemas Unix y windows 32/64 bits.
+La aplicación dumpzilla está desarrollada en Python 3 y tiene como finalidad extraer toda la información de interés forense de los navegadores Firefox, Iceweasel y Seamonkey para su posterior análisis. Esta información incluye el historial, Cookies, formularios usados, ficheros temporales, passwords, etc. Al haberse desarrollado de forma compatible con la rama 3 de Python, puede no funcionar correctamente en versiones antiguas de Python, sobre todo al encontrarse con determinados caracteres. Corre bajo sistemas Unix y windows 32/64 bits.
 
 La aplicación funciona bajo linea de comandos y por lo tanto el volcado de información puede ser retomado mediante tuberías por herramientas como grep, awk, cut, sed,... Las expresiones regulares de python pueden ser también utilizadas desde dumpzilla. Dumpzilla permite visualizar los siguientes apartados, personalizar las búsquedas y extraer determinados contenidos.
 
@@ -26,8 +28,8 @@ La aplicación funciona bajo linea de comandos y por lo tanto el volcado de info
 * Certificados SSL añadidos como excepciones.
 * Datos de sesiones (Webs, URLs de referencia y texto usado en los formularios).
 * Visualizar la navegación del usuario en tiempo real, URL usada en cada pestaña / ventana y uso de formularios. 
-* Posibilidad de obtener la salida en ficheros JSON, uno por sección.
-* Uso de expresiones regulares para filtrar por campos.
+* Posibilidad de obtener la salida en ficheros JSON. Se facilita también la integración con ElasticSearch / Kibana.
+* Uso de expresiones regulares para filtrar por campos.De no especificar el uso de RegEx se usa la sintaxis LIKE de MySQL (%, _, \).
 
 Dumpzilla muestra el hash SHA256 de cada fichero utilizado para extraer la información y al final de la extracción, un resumen con los totales. Apartados que no pueden ser filtrados por fechas: DOM Storage, Permisos / Preferencias, Addons, Extensions, Passwords/Exceptions, Thumbnails y Session.
 
@@ -35,7 +37,7 @@ Para completar el análisis forense del navegador se recomiendo usar una aplicac
 
 **MozCache**: http://mozcache.sourceforge.net/
 
-## Dependencias
+# 2. Dependencias
 
 * Python 3.x (Repositorios o http://www.python.org/download/)
 * Sistemas Unix con locales en UTF-8 / Sistema Micorosoft Windows.
@@ -43,7 +45,7 @@ Para completar el análisis forense del navegador se recomiendo usar una aplicac
 
 El módulo "Magic" no es obligatorio, pero si se quiere usar la opción de extracción de la cache offline sin tenerlo instalado, esta fallará.
 
-# Instalar dumpzilla en Windows.
+# 3. Instalar dumpzilla en Windows.
 
 ## Instalar el módulo Magic en Windows
 
@@ -68,7 +70,7 @@ El CMD de windows no puede representar determinados carateres y mostrará otros 
 
 En la sección releases hay paquetes .deb, rpm y PKGBBUILD para su descarga.
 
-# Instalar dumpzilla en GNU/Linux.
+# 4. Instalar dumpzilla en GNU/Linux.
 
 ### Ejecutar / Instalar dumpzilla manualmente.
 ```{r, engine='bash'}
@@ -91,7 +93,7 @@ mv dumpzilla /usr/share/bash-completion/completions/
 ########## Opción 1.
 
 sudo dpkg -i dumpzilla_26.11.2014-1.deb
-# Si se quieren instalar dependencias incumplidas.
+# Si se quieren instalar posibles dependencias incumplidas.
 # sudo apt-get install -f
  
 ########## Opción 2. (apt)
@@ -122,7 +124,7 @@ yaourt dumpzilla
 yaourt -P ./dumpzilla_arch -i
 ```
 
-# Sintaxis
+# 5. Sintaxis.
 
 ## Linea de comandos de dumpzilla.
 
@@ -133,7 +135,7 @@ Localizar el directorio del perfil del navegador a auditar:
 
 **Sintaxis**: `python dumpzilla.py browser_profile_directory [Options]`
 
-## Opciones
+# 6. Opciones
 ```
  --Addons   Muestra los Addons / Extensiones usados en el navegador junto las rutas y URLs usadas por los mismos.
 
@@ -218,7 +220,7 @@ Localizar el directorio del perfil del navegador a auditar:
    -text <string>   Permite filtrar cadenas de texto.
 ```
  
-# Ejemplos de uso.
+# 7. Ejemplos de uso.
 
 ## Cookies con Wildcards y rangos de fechas:
 
@@ -361,9 +363,7 @@ Last used: 2016-08-20 13:15:52
 Change: 2016-08-20 13:15:52
 Frequency: 1
 ```
-# Dumpzilla con tubería a grep.
-
-Muestra las extensiones instaladas y las rutas en C:\ (Windows) utilizadas por ellas.
+Dumpzilla con tubería a grep: Muestra las extensiones instaladas y las rutas en C:\ (Windows) utilizadas por ellas.
 ```bash
 $ dumpzilla .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:" 
 
@@ -381,9 +381,11 @@ $ dumpzilla .yle8qt6e.default --Addons | grep -A 1 -B 1 -i "C:"
 	APP: chrome://exif/content/exif.xul#history-loc-1
 	URL/PATH: C:\DocumentsandSettings\AllUsers\Documents\Porn\Sandra_2011\ricorico.jpg"
 ```
-# Visualizar la información con Kibana.
+# 8. Visualizar la información con Kibana fácilmente.
+Para tener la salida de dumpzilla en un sistema ElasticSearch y poder ser analizada con herramientas como Kibana. Simplemente necesitamos obtener la salida en formato JSON, instalar en ElasticSearch los "templates" que se facilitan en el repositorio y adaptarla un poco los ficheros JSON de dumpzilla para poder insertarlos en ElasticSearch.
+
 ``` bash
-# 1 .- Se genera el reporte de dumpzilla en formato JSON. Este comando crea un fichero JSON por sección (cookies, historial, passwords,..) con el formato /tmp/XXX.fecha/sección.json (/tmp/8wkejxi8.default.20161210025344/)
+# 1 .- Se genera el reporte de dumpzilla en formato JSON. Este comando crea un fichero JSON por sección (cookies, historial, passwords,..) con el formato /tmp/XXX.fecha/sección.json (ej. /tmp/8wkejxi8.default.20161210025344/)
 
 dumpzilla .mozilla/firefox/8wkejxi8.default/ --Export /tmp/
 
