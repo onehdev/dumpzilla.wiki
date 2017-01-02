@@ -17,7 +17,7 @@ Dumpzilla application is developed in Python 3.x and has as purpose extract all 
  - User preferences (Domain permissions, Proxy settings...).
  - Downloads.
  - Web forms (Searches, emails, comments..).
- - Historial.
+ - History.
  - Bookmarks.
  - Cache HTML5 Visualization / Extraction (Offline cache).
  - visited sites "thumbnails" Visualization / Extraction .
