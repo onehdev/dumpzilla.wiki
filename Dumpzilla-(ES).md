@@ -160,6 +160,7 @@ Localizar el directorio del perfil del navegador a auditar:
   -last_range <start> <end>     Filtra mediante rango de fecha del último acceso a la cookie (YYYY-MM-DD HH:MM:SS).
   -create_range <start> <end>   Filtra mediante rango de fecha de creación de la cookie (YYYY-MM-DD HH:MM:SS).
 
+  NOTA: No se deben utilizan wildcards en rangos de fechas !!
 
  --Downloads    Lista las descargas, también las almacenadas en en el historial y enumera los directorios de descarga.
    -range <start> <end>     Filtra por fechas de inicialización de la descarga (YYYY-MM-DD HH:MM:SS).
