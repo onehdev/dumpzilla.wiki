@@ -153,6 +153,8 @@ Locate the profile browser directory which will for audit:
   -last_range <start> <end>     Filter last access date by range (YYYY-MM-DD HH:MM:SS).
   -create_range <start> <end>   Filter the create date by range (YYYY-MM-DD HH:MM:SS).
 
+NOTE: Date wildcards: ('%' '_' '/') and Date format: YYYY-MM-DD hh:mi:ss
+      Examples: "2016%", "2017-1%-%"
 
  --Downloads    Show the downloads, also history stored, and list directories download.
    -range <start> <end>     Filter by download initialization dates (YYYY-MM-DD HH:MM:SS).
