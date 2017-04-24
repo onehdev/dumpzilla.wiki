@@ -220,6 +220,12 @@ Localizar el directorio del perfil del navegador a auditar:
    -text <string>   Permite filtrar cadenas de texto.
 ```
  
+No es necesario escribir las opciones al completo si no se desea, estos dos comandos obtienen la misma salida (Passwords y cadenas cacheadas en formularios web).
+```
+python dumpzilla.py $HOME/.mozilla/firefox/1n2szpb1.default/ --Passwords --Forms
+python dumpzilla.py Desktop/Sven/.mozilla/firefox/0n8szrb3.default/ --Pa --F
+```
+
 # 7. Ejemplos de uso.
 
 ## Cookies con Wildcards y rangos de fechas:
