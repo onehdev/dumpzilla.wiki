@@ -390,6 +390,9 @@ We simply need to get the output in JSON format, install in ElasticSearch the "t
 
 dumpzilla .mozilla/firefox/8wkejxi8.default/ --Export /tmp/
 
+# Display dumpzilla json files in a readable format.
+# cat /tmp/8wkejxi8.default.20170424221339/cookies.json | python -m json.tool;
+
 # 2.- Download and install "dumpzilla_templates" from Git repository.
 
 curl -XPUT localhost:9200/_template/addinfo -d @addinfo.json 
