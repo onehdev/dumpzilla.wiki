@@ -396,6 +396,9 @@ Para tener la salida de dumpzilla en un sistema ElasticSearch y poder ser analiz
 
 dumpzilla .mozilla/firefox/8wkejxi8.default/ --Export /tmp/
 
+# Si se quiere leer fácilmente de manera tabulada los ficheros json se puede utilizar la siguiente tubería.
+# cat /tmp/8wkejxi8.default.20170424221339/cookies.json | python -m json.tool;
+
 # 2.- Descargar el directorio "dumpzilla_templates" del repositorio con los templates para los índices e instalarlos en ElasticSearch. De esta manera se instalarían todos los templates.
 
 curl -XPUT localhost:9200/_template/addinfo -d @addinfo.json 
@@ -451,8 +454,9 @@ curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.2016121002
 curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/preferences.json_elasticsearch
 curl -XPOST localhost:9200/_bulk --data-binary @/tmp/8wkejxi8.default.20161210025344/session.json_elasticsearch
 ```
-
 Ahora ya se podrían utilizar en Kibana los indices para realizar búsquedas, estadísticas, correlacionar datos, etc. Muy útil a la hora tratar con muchos perfiles simultáneamente o incluso comparar logs de servidores web con la información que muestre el perfil analizado.
+
+
 
 # CopyLeft
 ```
