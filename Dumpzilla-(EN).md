@@ -212,6 +212,11 @@ Locate the profile browser directory which will for audit:
  --Watch    Show in daemon mode the URLs and text form in real time. To finish: Ctrl + C.
    -text <string>   Filter text.
 ```
+You do not need to write the full command options, using the first few letters is enough. These two commands are the same (Passwords and strings cached in web forms).
+```
+python dumpzilla.py $HOME/.mozilla/firefox/1n2szpb1.default/ --Passwords --Forms
+python dumpzilla.py $HOME/.mozilla/firefox/1n2szpb1.default/ --Pa --F
+```
 
 # 7. Dumpzilla command examples.
 
@@ -231,7 +236,7 @@ Creation Time: 2016-11-29 19:43:35
 Secure: No
 HttpOnly: No
 ```
-Este comando visualiza los dominios y sus datos DOM junto con las Cookies accedidas entre dos fechas dadas.
+This command displays domains and their DOM + data the Cookies accessed between two given dates.
 ```bash
 dumpzilla .mozilla/firefox/8wkejxi8.default/ --Cookies -domain google%  -last_range "2016-03-04 01:28:09" "2016-11-04 01:28:51" -secure 0 -httponly 0 -showdom | less
 
