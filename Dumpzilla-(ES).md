@@ -154,7 +154,7 @@ Localizar el directorio del perfil del navegador a auditar:
   -name <string>                Filtra por nombre de la cookie (Soporta Wildcards).
   -hostcookie <string>          Filtra por Vhost (Soporta Wildcards).
   -access <date>                Filtra la fecha de acceso (Soporta Wildcards).
-  -create <date>                Filtra por fecha de creación (Soporta Wildcards).
+  -create <date>                Filtra por fecha de creación (wildcards '%' '_' '/' Formato: YYYY-MM-DD hh:mi:ss).
   -secure <0/1>                 Filtra por cookies con la flag secure activada 1:Sí / 0:No.
   -httponly <0/1>               Filtra por tipo HttpOnly 1:Sí / 0:No.
   -last_range <start> <end>     Filtra mediante rango de fecha del último acceso a la cookie (YYYY-MM-DD HH:MM:SS).
