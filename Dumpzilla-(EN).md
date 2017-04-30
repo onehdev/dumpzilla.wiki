@@ -178,6 +178,8 @@ Locate the profile browser directory which will for audit:
    -history_range <start> <end>         Filter visualization date by range (YYYY-MM-DD HH:MM:SS).
    -frequency                           Show most visited sites first.
 
+ --Keypinning     Show HPKP and HSTS settings for domains.
+   -entry_type <HPKP|HSTS>   Filter type HPKP or HSTS.
 
  --OfflineCache     Show which domains store offline data (html5) and allow extract their data.
    -cache_range <start> <end>   Filter stored date by range (YYYY-MM-DD HH:MM:SS).
