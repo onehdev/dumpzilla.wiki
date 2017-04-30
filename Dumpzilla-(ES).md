@@ -183,6 +183,8 @@ Localizar el directorio del perfil del navegador a auditar:
    -history_range <start> <end>         Filtra la fecha de visualización por rango de fechas (YYYY-MM-DD HH:MM:SS).
    -frequency                           Muestra los sitios más visitados primero.
 
+ --Keypinning   Muestra la configuración HPKP y HSTS de los dominios visitados.
+   -entry_type <HPKP|HSTS>   Filtra información de políticas HPKP o HSTS.
 
  --OfflineCache     Muestra los dominios que almacenan datos offline (html5) y permite extraer sus datos.
    -cache_range <start> <end>   Filtra la fecha de almacenamiento por rango de fechas (YYYY-MM-DD HH:MM:SS).
