@@ -19,7 +19,7 @@ Dumpzilla application is developed in Python 3.x and has as purpose extract all 
  - Web forms (Searches, emails, comments..).
  - History.
  - Bookmarks.
- - Cache HTML5 Visualization / Extraction (Offline cache).
+ - Cache and HTML5 (Offline cache) cache Visualization / Extraction.
  - visited sites "thumbnails" Visualization / Extraction .
  - Addons / Extensions and used paths or urls.
  - Browser saved passwords.
@@ -32,9 +32,17 @@ Dumpzilla application is developed in Python 3.x and has as purpose extract all 
 Dumpzilla will show SHA256 hash of each file to extract the information and finally a summary with totals.
 Sections which date filter is not possible: DOM Storage, Permissions / Preferences, Addons, Extensions, Passwords/Exceptions, Thumbnails and Session 
 
-To use a cache data extraction application (for example MozCache) is recommend to complete the browser forensic analysis.
+Cache (no html5): Dumpzilla extracts the files from the normal browser cache (Images, javascript, xml, videos, etc). The cache files of the mozilla browsers, like other applications, are not within the user profile, they have their own directory. To find out where the current directory of the caches is located, you can type the URL "about: cache". These are the most common routes.
 
-MozCache: http://mozcache.sourceforge.net/
+* Linux: /home/busi/.cache/mozilla/firefox/czgxbzqe.default/
+* Windows: C:\Users<user>\AppData\Local\Mozilla\Firefox\Profiles\czgxbzqe.default\
+
+Dumpzilla will show all the files in cache ordered by dates and their metadata (source URL, size, expiration date, etc) whenever the browser profile uses version 2 of the Mozilla cache (year 2016). For older versions, extracting metadata from the files in the cache is not supported by dumpzilla.
+
+Other applications to interact with the Mozilla browser cache:
+
+* **MozCache**: http://mozcache.sourceforge.net/
+* **MozCache (Bash script)**: https://github.com/Busindre/MozCache
 
 # 2 Requirements:
 
