@@ -21,7 +21,7 @@ La aplicación funciona bajo linea de comandos y por lo tanto el volcado de info
 * Uso de formularios web (Búsquedas, correos electrónicos, comentarios,..).
 * Historial.
 * Marcadores.
-* Visualización / Extracción de la Cache HTML5 (Offline cache).
+* Visualización / Extracción de la Cache normal y la cache HTML5 (Offline cache).
 * Visualización / Extracción de los "thumbnails" de sitios visitados.
 * Addons / Extensiones y las rutas o urls que han utilizado.
 * Descifrado de passwords guardados en el navegador (Solicita clave si se usa contraseña maestra).
@@ -33,9 +33,17 @@ La aplicación funciona bajo linea de comandos y por lo tanto el volcado de info
 
 Dumpzilla muestra el hash SHA256 de cada fichero utilizado para extraer la información y al final de la extracción, un resumen con los totales. Apartados que no pueden ser filtrados por fechas: DOM Storage, Permisos / Preferencias, Addons, Extensions, Passwords/Exceptions, Thumbnails y Session.
 
-Para completar el análisis forense del navegador se recomiendo usar una aplicación de extracción de datos de la cache, como por ejemplo MozCache.
+Cache (no html5): Dumpzilla extrae también los ficheros de la cache normal del navegador. Los ficheros de la cache de los navegadores mozilla, al igual que otras aplicaciones, no se encuentra dentro del perfil de usuario, si no que suele tener su propio directorio. Para averiguar donde se encuentra el actual directorio de las caches se puede escribir como URL "about:cache"
 
-**MozCache**: http://mozcache.sourceforge.net/
+* Linux: /home/busi/.cache/mozilla/firefox/czgxbzqe.default/
+* Windows: C:\Users\<user>\AppData\Local\Mozilla\Firefox\Profiles\czgxbzqe.default\ 
+
+Dumpzilla mostrará todos los ficheros en cache ordenado por fechas y sus metadatos (URL origen, tamaño, fecha de expiración, etc) si se están usando la versión 2 de la cache de Mozilla (año 2016). Para versiones antiguas la obtención de metadatos no está soportada.
+
+Otras aplicaciones para interactuar con la cache de navegadores Mozilla:
+
+* **MozCache**: http://mozcache.sourceforge.net/
+* **MozCache (Bash script)**: https://github.com/Busindre/MozCache
 
 # 2. Dependencias
 
